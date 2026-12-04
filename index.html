@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣露營區推薦與安全避雷指南</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Inter 與繁體中文字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    /* 自訂細緻捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f5f5f4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d6d3d1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a8a29e;
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-800 min-h-screen antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- 頂部頁首區塊 -->
+  <header class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-emerald-100 text-xs font-medium tracking-wide">
+            <span>⛺</span>
+            <span>露友口碑彙整 × 2/27–3/1 找營區協作看板</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
+            台灣露營區推薦與安全避雷指南
+          </h1>
+          <p class="text-emerald-100/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+            收錄露友真實推薦的衛浴優良、親子放電與高評價營區，並附有避雷、歇業與安全警示，支援多人即時標記 2/27–3/1 空位查詢進度。
+          </p>
+        </div>
+
+        <!-- 頂部統計與快捷按鈕 -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div class="px-3.5 py-2 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 text-center min-w-[82px]">
+            <div id="stat-total-camps" class="text-xl font-bold leading-tight">0</div>
+            <div class="text-[11px] text-emerald-100/80">推薦營區</div>
+          </div>
+          <button
+            id="header-fav-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 text-center min-w-[82px] transition cursor-pointer"
+          >
+            <div class="text-xl font-bold leading-tight text-rose-300">
+              <span id="stat-fav-count">0</span>
+            </div>
+            <div class="text-[11px] text-emerald-100/90">❤️ 我的收藏</div>
+          </button>
+          <button
+            id="header-warn-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-2xl bg-rose-500/25 hover:bg-rose-500/35 backdrop-blur-sm border border-rose-300/30 text-center min-w-[82px] transition cursor-pointer"
+          >
+            <div id="stat-warn-count" class="text-xl font-bold leading-tight text-amber-200">0</div>
+            <div class="text-[11px] text-rose-100">⚠️ 避雷/歇業</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容容器 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- 搜尋與篩選控制面板 -->
+    <section class="bg-white rounded-3xl shadow-sm border border-stone-200/80 p-4 sm:p-6 space-y-4">
+      <!-- 搜尋輸入列 -->
+      <div class="relative">
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 text-lg pointer-events-none">🔍</span>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="搜尋營區名稱、縣市鄉鎮或特色（例如：滑水道、親子衛浴、赫利豐岳、苗栗、寄居蟹...）"
+          class="w-full pl-11 pr-11 py-3 rounded-2xl bg-stone-50 border border-stone-200 text-stone-800 placeholder-stone-400 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+        />
+        <button
+          id="clear-search-btn"
+          type="button"
+          class="hidden absolute right-3 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-xl text-xs font-medium text-stone-500 hover:text-stone-800 hover:bg-stone-200/70 transition cursor-pointer"
+        >
+          清除
+        </button>
+      </div>
+
+      <!-- 搜尋命中避雷或歇業名單時的即時警示條 -->
+      <div
+        id="search-warning-banner"
+        class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+      >
+        <div class="flex items-start gap-2.5 text-sm text-rose-900">
+          <span class="text-lg shrink-0">🚨</span>
+          <div>
+            <p class="font-semibold">您搜尋的關鍵字命中「避雷／歇業／安全警示」清單：</p>
+            <p id="search-warning-detail" class="text-rose-700 text-xs sm:text-sm mt-0.5"></p>
+          </div>
+        </div>
+        <button
+          id="jump-warning-tab-btn"
+          type="button"
+          class="shrink-0 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer self-start sm:self-center"
+        >
+          前往查看詳情 →
+        </button>
+      </div>
+
+      <!-- 特色分類頁籤 -->
+      <div class="space-y-2">
+        <div class="text-xs font-semibold text-stone-500 uppercase tracking-wider">依特色與主題篩選</div>
+        <div id="category-filters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- 地區快速篩選（檢視避雷專區時自動隱藏） -->
+      <div id="region-filter-wrapper" class="pt-3 border-t border-stone-100 space-y-2">
+        <div class="text-xs font-semibold text-stone-500 uppercase tracking-wider">依台灣地區篩選</div>
+        <div id="region-filters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- 2/27–3/1 找營區狀態篩選（檢視避雷專區時自動隱藏） -->
+      <div id="status-filter-wrapper" class="pt-3 border-t border-stone-100 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider">📅 2/27–3/1 找營區狀態</span>
+            <span id="sync-status-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+              <span>🔄</span>
+              <span>連線同步中...</span>
+            </span>
+            <span id="status-summary" class="text-xs text-stone-500"></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="hide-full-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 transition cursor-pointer"
+            >
+              <span>🙈</span>
+              <span>隱藏已額滿</span>
+            </button>
+            <button
+              id="clear-status-btn"
+              type="button"
+              class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition cursor-pointer"
+            >
+              <span>🗑️</span>
+              <span>清除標記</span>
+            </button>
+          </div>
+        </div>
+        <div id="status-filters" class="flex flex-wrap gap-2"></div>
+        <!-- 多人同步識別碼顯示 -->
+        <div id="sync-user-bar" class="hidden pt-1 text-[11px] text-stone-400 flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span>👥 所有開啟此網頁的同行親友會即時共享「2/27–3/1 查詢標記」</span>
+          <span class="text-stone-300">|</span>
+          <span>你的連線識別碼：<code id="sync-user-id" class="px-1.5 py-0.5 rounded bg-stone-100 text-stone-600 break-all"></code></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 列表工具列（顯示筆數與收藏複製操作） -->
+    <div id="list-toolbar" class="flex flex-wrap items-center justify-between gap-3 px-1">
+      <div class="text-sm text-stone-600">
+        目前顯示 <span id="result-count" class="font-bold text-emerald-700">0</span> 個推薦營區
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="copy-favs-btn"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer"
+        >
+          <span>📋</span>
+          <span>一鍵複製收藏清單</span>
+        </button>
+        <button
+          id="reset-filters-btn"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-stone-600 text-xs font-medium transition cursor-pointer"
+        >
+          <span>↺</span>
+          <span>重設篩選</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 推薦營區卡片列表 -->
+    <section id="camps-section">
+      <div id="camps-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+      <!-- 查無資料狀態 -->
+      <div
+        id="empty-state"
+        class="hidden bg-white rounded-3xl border border-stone-200 p-10 sm:p-14 text-center space-y-3"
+      >
+        <div class="text-4xl">🏕️</div>
+        <h3 class="text-lg font-bold text-stone-800">找不到符合條件的營區</h3>
+        <p class="text-sm text-stone-500 max-w-md mx-auto">
+          可以試著清除搜尋關鍵字、取消「隱藏已額滿」，或切換其他地區與特色分類。
+        </p>
+        <button
+          id="empty-reset-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 mt-2 px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition cursor-pointer"
+        >
+          顯示全部推薦營區
+        </button>
+      </div>
+    </section>
+
+    <!-- 避雷、歇業與安全警示專區 -->
+    <section id="warnings-section" class="hidden space-y-6">
+      <!-- 1. 重大安全意外紀錄 -->
+      <div class="bg-white rounded-3xl border border-rose-200 shadow-sm overflow-hidden">
+        <div class="bg-rose-50 px-5 sm:px-6 py-4 border-b border-rose-200 flex items-center gap-2.5">
+          <span class="text-xl">🚨</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-rose-900">曾發生重大安全意外（一氧化碳中毒）</h2>
+            <p class="text-xs text-rose-700">秋冬山區降溫時務必留意帳內取暖安全，以下為新聞公開案例紀錄</p>
+          </div>
+        </div>
+        <div id="warning-accidents-list" class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- 2. 露友不推薦／避雷名單 -->
+      <div class="bg-white rounded-3xl border border-amber-200 shadow-sm overflow-hidden">
+        <div class="bg-amber-50 px-5 sm:px-6 py-4 border-b border-amber-200 flex items-center gap-2.5">
+          <span class="text-xl">🚫</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-amber-900">露友不推薦／避雷名單</h2>
+            <p class="text-xs text-amber-800">彙整露友真實露後負評與踩雷提醒，訂位前建議多方評估</p>
+          </div>
+        </div>
+        <div id="warning-avoid-list" class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- 3. 已歇業／即將結束營業 -->
+      <div class="bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden">
+        <div class="bg-stone-100 px-5 sm:px-6 py-4 border-b border-stone-200 flex items-center gap-2.5">
+          <span class="text-xl">🔒</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-stone-800">已歇業／即將結束營業</h2>
+            <p class="text-xs text-stone-600">以下營區已停業或露友反映即將歇業，避免白跑一趟</p>
+          </div>
+        </div>
+        <div id="warning-closed-list" class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- 4. 秋冬露營保暖安全守則 -->
+      <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-3xl p-5 sm:p-7 shadow-md space-y-4">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🛡️</span>
+          <h2 class="text-lg font-bold">秋冬露營保暖安全守則</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10 space-y-1.5">
+            <div class="font-semibold text-amber-300">1. 嚴禁密閉帳內燃燒取暖</div>
+            <p class="text-slate-200 text-xs leading-relaxed">
+              切勿將瓦斯暖爐、煤油暖爐、炭盆或卡式爐帶入密閉睡帳內使用，避免一氧化碳累積中毒。
+            </p>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10 space-y-1.5">
+            <div class="font-semibold text-emerald-300">2. 優先選用電力保暖裝備</div>
+            <p class="text-slate-200 text-xs leading-relaxed">
+              建議搭配電熱毯、高保暖度睡袋、充氣睡墊（阻隔地氣），或低瓦數合格陶瓷電暖器。
+            </p>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10 space-y-1.5">
+            <div class="font-semibold text-sky-300">3. 維持對流與攜帶偵測器</div>
+            <p class="text-slate-200 text-xs leading-relaxed">
+              於客廳帳內取暖時務必預留上下對流氣窗，並隨身攜帶一氧化碳偵測警報器作為安全防線。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-stone-400">
+    本清單依據露友社群分享與公開資訊整理，營區營業狀態與空位請以各營區官方公告為準。
+  </footer>
+
+  <!-- 營區配置與分區導覽互動視窗 -->
+  <div
+    id="map-modal"
+    class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white rounded-3xl shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-stone-200">
+      <div class="px-5 sm:px-6 py-4 bg-emerald-900 text-white flex items-center justify-between gap-3">
+        <div>
+          <h3 id="map-modal-name" class="text-lg font-bold">營區配置與分區導覽</h3>
+          <p id="map-modal-subtitle" class="text-xs text-emerald-100/90 mt-0.5"></p>
+        </div>
+        <button
+          id="close-map-modal-btn"
+          type="button"
+          class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white text-lg transition cursor-pointer"
+          aria-label="關閉視窗"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="map-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- 輕量提示訊息 Toast -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div class="bg-stone-900 text-white px-4 py-2.5 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2 max-w-[90vw]">
+      <span id="toast-icon">✅</span>
+      <span id="toast-message">操作成功</span>
+    </div>
+  </div>
+
+  <!-- 應用程式主邏輯 -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /**
+     * 若未來要將此單一 HTML 檔放到 Netlify 等外部空間供親友即時同步，
+     * 只需將自己的免費 Firebase 網頁設定物件貼到下方的 CUSTOM_FIREBASE_CONFIG 即可。
+     */
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBhP3viYtUcEvSin_Tc_d3Vctuih64BSlo",
+      authDomain: "camping-0227.firebaseapp.com",
+      projectId: "camping-0227",
+      storageBucket: "camping-0227.firebasestorage.app",
+      messagingSenderId: "1054943031677",
+      appId: "1:1054943031677:web:546d5654eb0e747af81c14"
+    };
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'taiwan-camping-guide-shared';
+    const LOCAL_FAVS_KEY = 'tw_camping_favorites_v1';
+    const LOCAL_STATUS_KEY = 'tw_camping_trip_0227_v1';
+
+    /**
+     * 推薦營區完整資料庫（共 61 個露友推薦營區）
+     */
+    const CAMPGROUNDS = [
+      // ===== 北部（新北 / 桃園 / 新竹） =====
+      {
+        id: 1,
+        name: '綠色奇緣',
+        region: '北部',
+        subRegion: '新竹・五峰',
+        categories: ['熱門推薦'],
+        features: ['露友激推👍', '山林環境'],
+        note: '露友大力推薦的新竹五峰營區。'
+      },
+      {
+        id: 2,
+        name: '景色天地 🌟',
+        region: '北部',
+        subRegion: '新竹',
+        categories: ['衛浴優良'],
+        features: ['衛浴設備優🌟', '洗澡舒適'],
+        note: '親子團星級推薦，特別適合重視衛浴整潔與洗澡舒適度的家庭。'
+      },
+      {
+        id: 3,
+        name: '米達樂也 🌟',
+        region: '北部',
+        subRegion: '新竹',
+        categories: ['風景生態'],
+        features: ['風景優美🌟', '山景視野'],
+        note: '親子團星級推薦的賞景營區，景色遼闊優美。'
+      },
+      {
+        id: 4,
+        name: '賓狗窩',
+        region: '北部',
+        subRegion: '新竹',
+        categories: ['風景生態'],
+        features: ['風景優美', '親子團推薦'],
+        note: '風景秀麗、適合親子同行放鬆的新竹營區。'
+      },
+      {
+        id: 5,
+        name: '童話森林',
+        region: '北部',
+        subRegion: '新竹',
+        categories: ['親子設施'],
+        features: ['設施豐富', '親子放電'],
+        note: '遊樂設施豐富，很適合帶孩子一起來玩耍放電。'
+      },
+      {
+        id: 6,
+        name: '森森露營區 🌟',
+        region: '北部',
+        subRegion: '桃園',
+        categories: ['親子設施'],
+        features: ['設施豐富🌟', '親子團激推'],
+        note: '親子團給予星號激推的桃園設施型營區，適合親子家庭。',
+        url: 'https://www.sensencamping.com/camp/campCalendar.php?date=2027-02-01&id=',
+        urlLabel: '訂位與日曆'
+      },
+      {
+        id: 7,
+        name: '金山 皇后鎮森林 🌟',
+        region: '北部',
+        subRegion: '新北・金山',
+        categories: ['衛浴優良', '親子設施'],
+        features: ['衛浴優良🌟', '設施豐富', '老字號熱門'],
+        note: '兼具高水準衛浴與豐富園區設施，北部新手與親子露營首選之一。'
+      },
+
+      // ===== 苗栗 =====
+      {
+        id: 8,
+        name: '泰安 雲朵朵',
+        region: '苗栗',
+        subRegion: '苗栗・泰安',
+        categories: ['熱門推薦'],
+        features: ['露友推薦', '泰安熱門'],
+        note: '露友點名推薦的苗栗泰安營區。'
+      },
+      {
+        id: 9,
+        name: '紅毛印象露營區',
+        region: '苗栗',
+        subRegion: '苗栗',
+        categories: ['熱門推薦'],
+        features: ['口碑推薦'],
+        note: '露友分享推薦的苗栗質感露營區。'
+      },
+      {
+        id: 10,
+        name: '泰安 微笑山妍',
+        region: '苗栗',
+        subRegion: '苗栗・泰安',
+        categories: ['親子設施', '熱門推薦'],
+        features: ['設施豐富', '多人推薦'],
+        note: '多位露友重複點名推薦，園區設施豐富適合親子同遊。'
+      },
+      {
+        id: 11,
+        name: '泰安仙境',
+        region: '苗栗',
+        subRegion: '苗栗・泰安',
+        categories: ['熱門推薦'],
+        features: ['口碑推薦'],
+        note: '露友推薦的苗栗泰安人氣營區。'
+      },
+      {
+        id: 12,
+        name: '星晨 🌟',
+        region: '苗栗',
+        subRegion: '苗栗',
+        categories: ['衛浴優良'],
+        features: ['衛浴設備優🌟', '洗澡舒服'],
+        note: '親子團星級推薦的衛浴優良營區，幫小孩洗澡很舒適。'
+      },
+      {
+        id: 13,
+        name: '一遊味境',
+        region: '苗栗',
+        subRegion: '苗栗',
+        categories: ['衛浴優良', '親子設施'],
+        features: ['衛浴優良', '設施豐富'],
+        note: '同時榮登衛浴優良與設施豐富雙榜單的苗栗親子友善營區。'
+      },
+      {
+        id: 14,
+        name: '搭漾',
+        region: '苗栗',
+        subRegion: '苗栗',
+        categories: ['衛浴優良'],
+        features: ['衛浴設備優'],
+        note: '衛浴空間維護優良，深受重視洗澡體驗的露友喜愛。'
+      },
+      {
+        id: 15,
+        name: '赫利豐岳',
+        region: '苗栗',
+        subRegion: '苗栗・南庄',
+        categories: ['衛浴優良', '親子設施'],
+        features: ['衛浴設備優', '海拔300m', '戲沙坑/戲水池', '生態池/馬舍'],
+        note: '位於苗栗南庄、海拔約 300 公尺。衛浴優良且園區設施多元，包含森林步道、戲沙坑、戲水池、澄月池、生態池、馬舍與果園。',
+        url: 'https://tw-camping.tw/hotel_info.asp?hid=237',
+        urlLabel: '愛露營介紹與訂位',
+        mapGuide: {
+          elevation: '海拔 300 公尺（苗栗・南庄）',
+          facilities: ['🌲 森林步道', '🏖️ 戲沙坑', '💦 戲水池', '🐟 澄月池', '🌿 生態池', '🐎 馬舍', '🍊 果園', '🎪 活動區', '🅿️ 多處停車區'],
+          zones: [
+            { name: '星球A區', count: '3 帳', desc: '位於營本部左上方，特色圓頂星球帳區域，鄰近衛浴。' },
+            { name: '舞鶴區', count: '6 帳', desc: '位於營本部與活動區上方，靠近戲沙坑與主衛浴。' },
+            { name: '群言區', count: '4 帳', desc: '位於園區中上方森林步道旁，視野佳。' },
+            { name: '川山區', count: '7 帳', desc: '位於園區中央偏上，緊鄰生態池與主衛浴。' },
+            { name: '神殿帳', count: '1 帳', desc: '位於川山區下方，鄰近生態池。' },
+            { name: 'VIP區', count: '1 帳', desc: '位於園區最右上方，隱密性高，近澄月池與戲水池。' },
+            { name: '星球B區', count: '1 帳', desc: '位於澄月池與戲水池下方，獨立 1 帳特色星球帳。' },
+            { name: '拱星區', count: '5 帳包區', desc: '位於星球B區下方，適合好友小團 5 帳包區。' },
+            { name: '賀蘭區', count: '7 帳', desc: '位於入口右側上方，鄰近右側停車區與衛浴。' }
+          ]
+        }
+      },
+      {
+        id: 16,
+        name: '逗點',
+        region: '苗栗',
+        subRegion: '苗栗',
+        categories: ['衛浴優良'],
+        features: ['衛浴設備優', '知名營區'],
+        note: '以高質感衛浴與完善硬體聞名的熱門營區。'
+      },
+      {
+        id: 17,
+        name: '伊夕尚 🌟',
+        region: '苗栗',
+        subRegion: '苗栗',
+        categories: ['風景生態'],
+        features: ['風景優美🌟'],
+        note: '親子團星級推薦的賞景營區，環境清幽迷人。'
+      },
+      {
+        id: 18,
+        name: '上巴爺爺',
+        region: '苗栗',
+        subRegion: '苗栗',
+        categories: ['風景生態'],
+        features: ['風景優美'],
+        note: '景色宜人的苗栗高評價風景營區。'
+      },
+      {
+        id: 19,
+        name: '滝貓谷',
+        region: '苗栗',
+        subRegion: '苗栗',
+        categories: ['風景生態'],
+        features: ['風景優美', '自然氛圍'],
+        note: '環境優美的苗栗風景系營區，可點下方連結查看官網營區地圖。',
+        url: 'https://www.longmaovalley.com/paper/map_index.php',
+        urlLabel: '營區地圖與官網'
+      },
+      {
+        id: 20,
+        name: '巧遇',
+        region: '苗栗',
+        subRegion: '苗栗',
+        categories: ['風景生態'],
+        features: ['風景優美'],
+        note: '露友推薦風景優美的苗栗營區。'
+      },
+      {
+        id: 21,
+        name: '微笑山丘',
+        region: '苗栗',
+        subRegion: '苗栗',
+        categories: ['親子設施'],
+        features: ['設施豐富', '親子友善'],
+        note: '親子設施豐富的苗栗推薦營區。'
+      },
+      {
+        id: 22,
+        name: '小岔路',
+        region: '苗栗',
+        subRegion: '苗栗',
+        categories: ['親子設施'],
+        features: ['設施豐富', '親子友善'],
+        note: '適合帶小朋友放電的苗栗設施型營區。'
+      },
+      {
+        id: 23,
+        name: '17杉境',
+        region: '苗栗',
+        subRegion: '苗栗',
+        categories: ['親子設施'],
+        features: ['設施豐富', '杉林氛圍'],
+        note: '擁有豐富遊憩設施的苗栗人氣營區。'
+      },
+      {
+        id: 24,
+        name: '青杉嶴',
+        region: '苗栗',
+        subRegion: '苗栗',
+        categories: ['熱門推薦'],
+        features: ['口碑推薦', '森林系'],
+        note: '露友補充推薦的苗栗質感營區。'
+      },
+      {
+        id: 25,
+        name: '南庄露露',
+        region: '苗栗',
+        subRegion: '苗栗・南庄',
+        categories: ['熱門推薦'],
+        features: ['口碑推薦'],
+        note: '露友推薦的苗栗南庄熱門營區。'
+      },
+      {
+        id: 26,
+        name: '祕境',
+        region: '苗栗',
+        subRegion: '苗栗',
+        categories: ['熱門推薦'],
+        features: ['口碑推薦'],
+        note: '露友補充推薦的苗栗營區。'
+      },
+
+      // ===== 台中 =====
+      {
+        id: 27,
+        name: '沐晨',
+        region: '台中',
+        subRegion: '台中',
+        categories: ['熱門推薦'],
+        features: ['口碑推薦'],
+        note: '露友推薦的台中質感營區。'
+      },
+      {
+        id: 28,
+        name: '清悠',
+        region: '台中',
+        subRegion: '台中・新社',
+        categories: ['熱門推薦'],
+        features: ['新社熱門', '口碑推薦'],
+        note: '位於台中新社，交通相對便利的推薦營區。'
+      },
+      {
+        id: 29,
+        name: '趣露營',
+        region: '台中',
+        subRegion: '台中・新社',
+        categories: ['熱門推薦'],
+        features: ['新社熱門', '口碑推薦'],
+        note: '露友分享推薦的台中新社營區。'
+      },
+
+      // ===== 南投 =====
+      {
+        id: 30,
+        name: '北山農場',
+        region: '南投',
+        subRegion: '南投',
+        categories: ['熱門推薦'],
+        features: ['口碑推薦'],
+        note: '露友推薦的南投熱門農場型露營區。'
+      },
+      {
+        id: 31,
+        name: '小樹蛙',
+        region: '南投',
+        subRegion: '南投・國姓',
+        categories: ['風景生態', '熱門推薦'],
+        features: ['風景優美', '多人推薦'],
+        note: '多位露友共同推薦的南投國姓風景優美營區。'
+      },
+      {
+        id: 32,
+        name: '水秀',
+        region: '南投',
+        subRegion: '南投',
+        categories: ['風景生態'],
+        features: ['風景優美', '南洋杉林'],
+        note: '親子團推薦的南投高顏值風景營區。'
+      },
+      {
+        id: 33,
+        name: '川中島 🌟',
+        region: '南投',
+        subRegion: '南投',
+        categories: ['親子設施'],
+        features: ['設施豐富🌟', '親子團激推'],
+        note: '親子團給予星號激推的南投設施豐富營區。'
+      },
+      {
+        id: 34,
+        name: '大塊森林',
+        region: '南投',
+        subRegion: '南投',
+        categories: ['熱門推薦'],
+        features: ['森林環境', '口碑推薦'],
+        note: '露友補充推薦的南投森林系營區。'
+      },
+      {
+        id: 35,
+        name: '小豬迷露 🔥',
+        region: '南投',
+        subRegion: '南投',
+        categories: ['親子設施', '熱門推薦'],
+        features: ['超狂滑水道💦', '親子必玩'],
+        note: '露友激推！擁有超好玩的滑水道設施，大人小孩都玩到叫不回來。'
+      },
+      {
+        id: 36,
+        name: '馬沙露營區',
+        region: '南投',
+        subRegion: '南投・國姓',
+        categories: ['熱門推薦'],
+        features: ['國姓推薦'],
+        note: '露友點名推薦的南投國姓露營區。'
+      },
+      {
+        id: 37,
+        name: '畫眉園',
+        region: '南投',
+        subRegion: '南投・仁愛',
+        categories: ['熱門推薦'],
+        features: ['仁愛推薦'],
+        note: '露友推薦的南投仁愛鄉營區。'
+      },
+      {
+        id: 38,
+        name: '小胖',
+        region: '南投',
+        subRegion: '南投・國姓',
+        categories: ['熱門推薦'],
+        features: ['國姓推薦'],
+        note: '露友推薦的南投國姓營區。'
+      },
+      {
+        id: 39,
+        name: '伏山居',
+        region: '南投',
+        subRegion: '南投・國姓',
+        categories: ['熱門推薦'],
+        features: ['國姓推薦'],
+        note: '露友推薦的南投國姓營區。'
+      },
+      {
+        id: 40,
+        name: '九號森林',
+        region: '南投',
+        subRegion: '南投・國姓',
+        categories: ['熱門推薦'],
+        features: ['國姓推薦', '森林系'],
+        note: '露友推薦的南投國姓森林營區。'
+      },
+      {
+        id: 41,
+        name: '湯尼瑪麗',
+        region: '南投',
+        subRegion: '南投・埔里',
+        categories: ['熱門推薦'],
+        features: ['埔里推薦'],
+        note: '露友推薦的南投埔里營區。'
+      },
+      {
+        id: 42,
+        name: '勁晴',
+        region: '南投',
+        subRegion: '南投・水里',
+        categories: ['熱門推薦'],
+        features: ['水里推薦'],
+        note: '露友推薦的南投水里營區。'
+      },
+      {
+        id: 43,
+        name: '山中流域',
+        region: '南投',
+        subRegion: '南投・水里',
+        categories: ['熱門推薦'],
+        features: ['水里推薦'],
+        note: '露友推薦的南投水里營區。'
+      },
+      {
+        id: 44,
+        name: '老茶緣',
+        region: '南投',
+        subRegion: '南投・竹山',
+        categories: ['熱門推薦'],
+        features: ['竹山推薦'],
+        note: '露友推薦的南投竹山營區。'
+      },
+      {
+        id: 45,
+        name: 'W.H窩',
+        region: '南投',
+        subRegion: '南投・鹿谷',
+        categories: ['熱門推薦'],
+        features: ['鹿谷推薦'],
+        note: '露友推薦的南投鹿谷營區。'
+      },
+
+      // ===== 南部（高雄 / 屏東） =====
+      {
+        id: 46,
+        name: '墾丁29觀海露營區',
+        region: '南部',
+        subRegion: '屏東・墾丁',
+        categories: ['風景生態'],
+        features: ['無敵海景🌊', '滿滿寄居蟹🦀'],
+        note: '旁邊就是大海，整個營區都有滿滿的寄居蟹，生態體驗超棒。',
+        caution: '樹下遇雨會有酸性液體易弄髒帳篷；傍晚蚊子較多，記得做好防蚊準備。'
+      },
+      {
+        id: 47,
+        name: '美濃 飄漂',
+        region: '南部',
+        subRegion: '高雄・美濃',
+        categories: ['衛浴優良'],
+        features: ['寬敞親子衛浴🛁', '媽媽最愛'],
+        note: '雖然園區不大，但洗澡間深受露友喜愛！設有獨立寬敞的親子衛浴，媽媽不用擠在狹小空間幫小孩洗澡。'
+      },
+      {
+        id: 48,
+        name: '林沐林親子露營區',
+        region: '南部',
+        subRegion: '南部',
+        categories: ['衛浴優良', '親子設施'],
+        features: ['衛浴超高級🛁', '大沙坑/溜滑梯', '可釣魚🎣', '可騎Ubike🚲'],
+        note: '南部超推親子營區！小孩玩大沙坑、溜滑梯、騎 Ubike 累到美叮美噹，爸爸還可以釣魚，衛浴設備超高級。'
+      },
+
+      // ===== 其他地區（露友未標註縣市） =====
+      {
+        id: 49,
+        name: '柏冷翠 🏆',
+        region: '其他地區',
+        subRegion: '高評價回訪',
+        categories: ['熱門推薦'],
+        features: ['露友心中第一名', '路況佳', '環境優'],
+        note: '露友大力推薦「目前心裡第一名」，沿途路況不錯且營區環境維護得很好。'
+      },
+      {
+        id: 50,
+        name: '廣成宋爸農場 🔁',
+        region: '其他地區',
+        subRegion: '超高回訪率',
+        categories: ['熱門推薦'],
+        features: ['回露高達5次', '多人激推'],
+        note: '多位露友一致激推！有人即將二訪，更有忠實露友已經回露高達 5 次。'
+      },
+      {
+        id: 51,
+        name: '歐陽莊園',
+        region: '其他地區',
+        subRegion: '親子友善',
+        categories: ['衛浴優良'],
+        features: ['兒童專屬馬桶🚽', '親子貼心'],
+        note: '廁所非常貼心設有小朋友專屬的小馬桶，對帶幼童的家庭非常友善。'
+      },
+      {
+        id: 52,
+        name: '友樹溪',
+        region: '其他地區',
+        subRegion: '自然玩水',
+        categories: ['風景生態', '親子設施'],
+        features: ['樹木區近遊戲區', '溪流戲水'],
+        note: '整體環境不錯，推薦選「樹木區」靠近遊戲區的位置。',
+        caution: '區域與季節要選對：溪流區／遊戲區需自備天幕遮陽，建議靠近秋冬前往以免太熱。'
+      },
+      {
+        id: 53,
+        name: '黃金森林',
+        region: '其他地區',
+        subRegion: '口碑推薦',
+        categories: ['熱門推薦'],
+        features: ['露友推薦'],
+        note: '露友點名推薦的優質露營區。'
+      },
+      {
+        id: 54,
+        name: '露營盒子 👍',
+        region: '其他地區',
+        subRegion: '口碑推薦',
+        categories: ['熱門推薦'],
+        features: ['露友比讚推薦👍'],
+        note: '獲得露友比讚肯定的推薦營區。'
+      },
+      {
+        id: 55,
+        name: '富野溪露營區',
+        region: '其他地區',
+        subRegion: '口碑推薦',
+        categories: ['熱門推薦'],
+        features: ['露友推薦'],
+        note: '露友分享推薦的溪畔氛圍露營區。'
+      },
+      {
+        id: 56,
+        name: '牧羊小豆子',
+        region: '其他地區',
+        subRegion: '口碑推薦',
+        categories: ['熱門推薦'],
+        features: ['露友推薦'],
+        note: '露友推薦名單中的人氣營區。'
+      },
+      {
+        id: 57,
+        name: '綠果子',
+        region: '其他地區',
+        subRegion: '口碑推薦',
+        categories: ['熱門推薦'],
+        features: ['露友推薦'],
+        note: '露友補充推薦的營區。'
+      },
+      {
+        id: 58,
+        name: '美腿山',
+        region: '其他地區',
+        subRegion: '口碑推薦',
+        categories: ['熱門推薦'],
+        features: ['露友推薦'],
+        note: '露友補充推薦的營區。'
+      },
+      {
+        id: 59,
+        name: '水映',
+        region: '其他地區',
+        subRegion: '口碑推薦',
+        categories: ['熱門推薦'],
+        features: ['露友推薦'],
+        note: '露友補充推薦的營區。'
+      },
+      {
+        id: 60,
+        name: '熊麻吉',
+        region: '其他地區',
+        subRegion: '口碑推薦',
+        categories: ['熱門推薦'],
+        features: ['露友推薦'],
+        note: '露友補充推薦的營區。'
+      },
+      {
+        id: 61,
+        name: '夢之谷',
+        region: '其他地區',
+        subRegion: '口碑推薦',
+        categories: ['熱門推薦'],
+        features: ['露友推薦'],
+        note: '露友補充推薦的營區。'
+      }
+    ];
+
+    /**
+     * 避雷、歇業與安全警示資料庫
+     */
+    const WARNINGS = {
+      accidents: [
+        {
+          name: '溫度露營區',
+          region: '桃園・復興區霞雲里',
+          date: '2026/11/21–22',
+          summary: '29歲情侶因山區氣溫驟降，於密閉帳篷內使用攜帶式瓦斯暖爐取暖，因通風不良導致一氧化碳中毒身亡。'
+        },
+        {
+          name: '勞恩布妮民宿露營區',
+          region: '新竹・尖石鄉',
+          date: '2023/11/25–26',
+          summary: '單親母親與兩名 12 歲雙胞胎女兒將炭盆移入帳篷內取暖，引發一氧化碳中毒（母親送醫不治，兩名女兒救治後恢復意識）。'
+        }
+      ],
+      avoid: [
+        {
+          name: '山視界露營區',
+          region: '苗栗・泰安',
+          reason: '衛浴熱水不穩、排水積水與護草墊爭議',
+          details: [
+            '衛浴問題：每區 2 間廁所衛浴常壞 1 間或沒有熱水，營主請露友去別區洗結果別區也一樣；且洗澡出來外面沒有遮雨棚，下雨吹頭髮得撐傘。',
+            '積水與護草墊爭議：下大雨容易排水不良導致客廳淹水，營區規定每帳限用 6 塊護草墊，營主還曾將露友墊著的護草墊抽走調度給其他區。',
+            '動線提醒：夜衝進營區時，區域指標不夠明確。'
+          ]
+        },
+        {
+          name: '伴天聊',
+          region: '露友實測避雷',
+          reason: '營區內菸味過重',
+          details: [
+            '露友反映營區內有很多菸味，對於不吸菸或帶小朋友的家庭體驗不佳。'
+          ]
+        }
+      ],
+      closed: [
+        {
+          name: '好麻吉',
+          region: '新竹',
+          status: '已歇業',
+          note: '原為風景優美推薦營區，目前已確認歇業。'
+        },
+        {
+          name: '國王的移動城堡',
+          region: '營區異動',
+          status: '即將結束營業',
+          note: '露友回報即將結束營業，訂位前請先確認。'
+        },
+        {
+          name: '巫婆的森林',
+          region: '營區異動',
+          status: '即將結束營業',
+          note: '露友回報即將結束營業，訂位前請先確認。'
+        }
+      ]
+    };
+
+    const CATEGORIES = [
+      { id: '全部', label: '🏕️ 全部推薦' },
+      { id: '衛浴優良', label: '🛁 衛浴優良' },
+      { id: '親子設施', label: '🎢 親子設施' },
+      { id: '風景生態', label: '🌲 風景生態' },
+      { id: '熱門推薦', label: '⭐ 熱門推薦' },
+      { id: '我的收藏', label: '❤️ 我的收藏' },
+      { id: '避雷警示', label: '⚠️ 避雷與歇業警示' }
+    ];
+
+    const REGIONS = [
+      { id: '全部', label: '全部地區' },
+      { id: '北部', label: '北部（新北/桃園/新竹）' },
+      { id: '苗栗', label: '苗栗' },
+      { id: '台中', label: '台中' },
+      { id: '南投', label: '南投' },
+      { id: '南部', label: '南部（高雄/屏東）' },
+      { id: '其他地區', label: '其他地區' }
+    ];
+
+    const TRIP_STATUS_OPTIONS = [
+      {
+        id: 'available',
+        icon: '✅',
+        label: '有空位',
+        activeClass: 'bg-emerald-600 text-white border-emerald-600 shadow-xs',
+        idleClass: 'bg-white text-stone-600 border-stone-200 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200'
+      },
+      {
+        id: 'checked',
+        icon: '👀',
+        label: '已找過',
+        activeClass: 'bg-amber-500 text-white border-amber-500 shadow-xs',
+        idleClass: 'bg-white text-stone-600 border-stone-200 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200'
+      },
+      {
+        id: 'full',
+        icon: '❌',
+        label: '已額滿',
+        activeClass: 'bg-rose-600 text-white border-rose-600 shadow-xs',
+        idleClass: 'bg-white text-stone-600 border-stone-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200'
+      }
+    ];
+
+    const STATUS_FILTERS = [
+      { id: '全部', label: '全部狀態' },
+      { id: 'unmarked', label: '⬜ 尚未確認' },
+      { id: 'available', label: '✅ 有空位' },
+      { id: 'checked', label: '👀 已找過' },
+      { id: 'full', label: '❌ 已額滿' }
+    ];
+
+    // 雲端同步實例參考
+    let db = null;
+    let auth = null;
+
+    // 應用程式狀態
+    const state = {
+      search: '',
+      category: '全部',
+      region: '全部',
+      tripStatusFilter: '全部',
+      hideFull: false,
+      favorites: new Set(),
+      tripStatuses: {},
+      confirmClearStatus: false,
+      user: null,
+      syncStatus: 'connecting' // 'connecting' | 'connected' | 'offline' | 'error'
+    };
+
+    // DOM 元素參考
+    const els = {
+      statTotalCamps: document.getElementById('stat-total-camps'),
+      statFavCount: document.getElementById('stat-fav-count'),
+      statWarnCount: document.getElementById('stat-warn-count'),
+      headerFavBtn: document.getElementById('header-fav-btn'),
+      headerWarnBtn: document.getElementById('header-warn-btn'),
+      searchInput: document.getElementById('search-input'),
+      clearSearchBtn: document.getElementById('clear-search-btn'),
+      searchWarningBanner: document.getElementById('search-warning-banner'),
+      searchWarningDetail: document.getElementById('search-warning-detail'),
+      jumpWarningTabBtn: document.getElementById('jump-warning-tab-btn'),
+      categoryFilters: document.getElementById('category-filters'),
+      regionFilterWrapper: document.getElementById('region-filter-wrapper'),
+      regionFilters: document.getElementById('region-filters'),
+      statusFilterWrapper: document.getElementById('status-filter-wrapper'),
+      statusFilters: document.getElementById('status-filters'),
+      statusSummary: document.getElementById('status-summary'),
+      syncStatusBadge: document.getElementById('sync-status-badge'),
+      syncUserBar: document.getElementById('sync-user-bar'),
+      syncUserId: document.getElementById('sync-user-id'),
+      hideFullBtn: document.getElementById('hide-full-btn'),
+      clearStatusBtn: document.getElementById('clear-status-btn'),
+      listToolbar: document.getElementById('list-toolbar'),
+      resultCount: document.getElementById('result-count'),
+      copyFavsBtn: document.getElementById('copy-favs-btn'),
+      resetFiltersBtn: document.getElementById('reset-filters-btn'),
+      campsSection: document.getElementById('camps-section'),
+      campsGrid: document.getElementById('camps-grid'),
+      emptyState: document.getElementById('empty-state'),
+      emptyResetBtn: document.getElementById('empty-reset-btn'),
+      warningsSection: document.getElementById('warnings-section'),
+      warningAccidentsList: document.getElementById('warning-accidents-list'),
+      warningAvoidList: document.getElementById('warning-avoid-list'),
+      warningClosedList: document.getElementById('warning-closed-list'),
+      toast: document.getElementById('toast'),
+      toastIcon: document.getElementById('toast-icon'),
+      toastMessage: document.getElementById('toast-message'),
+      mapModal: document.getElementById('map-modal'),
+      mapModalName: document.getElementById('map-modal-name'),
+      mapModalSubtitle: document.getElementById('map-modal-subtitle'),
+      mapModalBody: document.getElementById('map-modal-body'),
+      closeMapModalBtn: document.getElementById('close-map-modal-btn')
+    };
+
+    let toastTimer = null;
+    let clearStatusTimer = null;
+
+    /**
+     * 從本機瀏覽器載入暫存資料（離線模式或等待雲端連線時使用）
+     */
+    function loadLocalFallback() {
+      try {
+        const savedFavs = JSON.parse(localStorage.getItem(LOCAL_FAVS_KEY) || '[]');
+        if (Array.isArray(savedFavs)) {
+          state.favorites = new Set(savedFavs);
+        }
+        const savedStatuses = JSON.parse(localStorage.getItem(LOCAL_STATUS_KEY) || '{}');
+        if (savedStatuses && typeof savedStatuses === 'object') {
+          state.tripStatuses = savedStatuses;
+        }
+      } catch (err) {
+        console.warn('讀取本機暫存失敗:', err);
+      }
+    }
+
+    /**
+     * 將目前狀態寫入本機瀏覽器作為備份
+     */
+    function saveLocalFallback() {
+      try {
+        localStorage.setItem(LOCAL_FAVS_KEY, JSON.stringify([...state.favorites]));
+        localStorage.setItem(LOCAL_STATUS_KEY, JSON.stringify(state.tripStatuses));
+      } catch (err) {
+        console.warn('寫入本機暫存失敗:', err);
+      }
+    }
+
+    /**
+     * HTML 跳脫處理防止 XSS
+     */
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * 顯示底部 Toast 提示訊息
+     */
+    function showToast(message, icon = '✅') {
+      els.toastIcon.textContent = icon;
+      els.toastMessage.textContent = message;
+      els.toast.classList.remove('opacity-0', 'translate-y-3');
+      els.toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toast.classList.add('opacity-0', 'translate-y-3');
+        els.toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    /**
+     * 更新多人即時同步狀態徽章與連線識別碼
+     */
+    function updateSyncBadge() {
+      const badge = els.syncStatusBadge;
+      if (!badge) return;
+
+      if (state.syncStatus === 'connected') {
+        badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>多人即時同步中</span>';
+      } else if (state.syncStatus === 'connecting') {
+        badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+        badge.innerHTML = '<span>🔄</span><span>連線同步中...</span>';
+      } else if (state.syncStatus === 'offline') {
+        badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-600 border border-stone-200';
+        badge.innerHTML = '<span>⚪</span><span>本機暫存模式（未填入雲端設定）</span>';
+      } else {
+        badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200';
+        badge.innerHTML = '<span>⚠️</span><span>同步連線異常（改用本機暫存）</span>';
+      }
+
+      if (state.user && state.user.uid) {
+        els.syncUserId.textContent = state.user.uid;
+        els.syncUserBar.classList.remove('hidden');
+      } else {
+        els.syncUserBar.classList.add('hidden');
+      }
+    }
+
+    /**
+     * 初始化多人即時雲端同步（先完成身分驗證再訂閱資料）
+     */
+    async function initCloudSync() {
+      const useCustomConfig = Boolean(CUSTOM_FIREBASE_CONFIG);
+      let firebaseConfig = CUSTOM_FIREBASE_CONFIG;
+      if (!useCustomConfig && typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          firebaseConfig = typeof __firebase_config === 'string'
+            ? JSON.parse(__firebase_config)
+            : __firebase_config;
+        } catch (err) {
+          console.error('解析雲端設定失敗:', err);
+        }
+      }
+
+      if (!firebaseConfig) {
+        state.syncStatus = 'offline';
+        updateSyncBadge();
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        let cred;
+        if (!useCustomConfig && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          cred = await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          cred = await signInAnonymously(auth);
+        }
+
+        state.user = cred.user;
+        if (!state.user) return;
+
+        updateSyncBadge();
+
+        // 訂閱公開共享的 2/27–3/1 營區查詢狀態（所有人即時同步）
+        const sharedStatusCol = collection(db, 'artifacts', appId, 'public', 'data', 'tripStatuses0227');
+        onSnapshot(
+          sharedStatusCol,
+          (snapshot) => {
+            const nextStatuses = {};
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (data && data.status) {
+                nextStatuses[Number(docSnap.id)] = data.status;
+              }
+            });
+            state.tripStatuses = nextStatuses;
+            state.syncStatus = 'connected';
+            saveLocalFallback();
+            updateUI();
+          },
+          (error) => {
+            console.error('同步共享營區狀態失敗:', error);
+            state.syncStatus = 'error';
+            updateSyncBadge();
+          }
+        );
+
+        // 訂閱個人收藏清單（依使用者獨立保存）
+        const favDocRef = doc(db, 'artifacts', appId, 'users', state.user.uid, 'preferences', 'favorites');
+        onSnapshot(
+          favDocRef,
+          (docSnap) => {
+            if (docSnap.exists() && Array.isArray(docSnap.data().ids)) {
+              state.favorites = new Set(docSnap.data().ids);
+              saveLocalFallback();
+            }
+            updateUI();
+          },
+          (error) => {
+            console.error('同步個人收藏清單失敗:', error);
+          }
+        );
+      } catch (err) {
+        console.error('初始化即時同步失敗:', err);
+        state.syncStatus = 'error';
+        updateSyncBadge();
+      }
+    }
+
+    /**
+     * 切換單一營區的 2/27–3/1 訂位查詢狀態（多人即時同步）
+     */
+    async function toggleCampTripStatus(campId, nextStatus) {
+      const camp = CAMPGROUNDS.find(c => c.id === campId);
+      if (!camp) return;
+
+      const currentStatus = state.tripStatuses[campId];
+      const isRemoving = currentStatus === nextStatus;
+
+      if (isRemoving) {
+        delete state.tripStatuses[campId];
+        showToast(`已取消「${camp.name}」的 2/27–3/1 標記`, '⬜');
+      } else {
+        state.tripStatuses[campId] = nextStatus;
+        const opt = TRIP_STATUS_OPTIONS.find(o => o.id === nextStatus);
+        showToast(`「${camp.name}」已標記為：${opt.label}`, opt.icon);
+      }
+
+      saveLocalFallback();
+      updateUI();
+
+      if (!db || !state.user) return;
+      try {
+        const statusDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'tripStatuses0227', String(campId));
+        if (isRemoving) {
+          await deleteDoc(statusDocRef);
+        } else {
+          await setDoc(statusDocRef, {
+            campId,
+            campName: camp.name,
+            status: nextStatus,
+            updatedBy: state.user.uid,
+            updatedAt: Date.now()
+          });
+        }
+      } catch (err) {
+        console.error('更新共享狀態失敗:', err);
+        showToast('同步至雲端失敗，已先暫存於本機', '⚠️');
+      }
+    }
+
+    /**
+     * 切換單一營區的收藏狀態
+     */
+    async function toggleFavorite(campId) {
+      const camp = CAMPGROUNDS.find(c => c.id === campId);
+      if (!camp) return;
+
+      if (state.favorites.has(campId)) {
+        state.favorites.delete(campId);
+        showToast(`已從收藏移除「${camp.name}」`, '🤍');
+      } else {
+        state.favorites.add(campId);
+        showToast(`已收藏「${camp.name}」`, '❤️');
+      }
+
+      saveLocalFallback();
+      updateUI();
+
+      if (!db || !state.user) return;
+      try {
+        const favDocRef = doc(db, 'artifacts', appId, 'users', state.user.uid, 'preferences', 'favorites');
+        await setDoc(favDocRef, {
+          ids: [...state.favorites],
+          updatedAt: Date.now()
+        });
+      } catch (err) {
+        console.error('儲存收藏清單失敗:', err);
+      }
+    }
+
+    /**
+     * 檢查搜尋關鍵字是否命中避雷或歇業名單
+     */
+    function checkSearchWarnings(query) {
+      const q = query.trim().toLowerCase();
+      if (!q || state.category === '避雷警示') {
+        els.searchWarningBanner.classList.add('hidden');
+        return;
+      }
+
+      const matches = [];
+      WARNINGS.accidents.forEach(item => {
+        if (`${item.name} ${item.region} ${item.summary}`.toLowerCase().includes(q)) {
+          matches.push(`${item.name}（曾發生安全意外）`);
+        }
+      });
+      WARNINGS.avoid.forEach(item => {
+        if (`${item.name} ${item.region} ${item.reason} ${item.details.join(' ')}`.toLowerCase().includes(q)) {
+          matches.push(`${item.name}（避雷：${item.reason}）`);
+        }
+      });
+      WARNINGS.closed.forEach(item => {
+        if (`${item.name} ${item.region} ${item.status}`.toLowerCase().includes(q)) {
+          matches.push(`${item.name}（${item.status}）`);
+        }
+      });
+
+      if (matches.length > 0) {
+        els.searchWarningDetail.textContent = matches.join('、');
+        els.searchWarningBanner.classList.remove('hidden');
+      } else {
+        els.searchWarningBanner.classList.add('hidden');
+      }
+    }
+
+    /**
+     * 取得目前符合所有篩選條件的營區列表
+     */
+    function getFilteredCampgrounds() {
+      const q = state.search.trim().toLowerCase();
+
+      return CAMPGROUNDS.filter(camp => {
+        if (state.category === '我的收藏' && !state.favorites.has(camp.id)) {
+          return false;
+        }
+        if (
+          state.category !== '全部' &&
+          state.category !== '我的收藏' &&
+          state.category !== '避雷警示' &&
+          !camp.categories.includes(state.category)
+        ) {
+          return false;
+        }
+        if (state.region !== '全部' && camp.region !== state.region) {
+          return false;
+        }
+
+        const campStatus = state.tripStatuses[camp.id] || 'unmarked';
+        if (state.hideFull && campStatus === 'full') {
+          return false;
+        }
+        if (state.tripStatusFilter !== '全部' && campStatus !== state.tripStatusFilter) {
+          return false;
+        }
+
+        if (q) {
+          const haystack = [
+            camp.name,
+            camp.region,
+            camp.subRegion,
+            camp.note,
+            camp.caution || '',
+            ...camp.categories,
+            ...camp.features
+          ].join(' ').toLowerCase();
+          if (!haystack.includes(q)) {
+            return false;
+          }
+        }
+
+        return true;
+      });
+    }
+
+    /**
+     * 渲染分類篩選按鈕
+     */
+    function renderCategoryFilters() {
+      els.categoryFilters.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.category === cat.id;
+        let btnStyle = isActive
+          ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm'
+          : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-emerald-50 hover:border-emerald-200 hover:text-emerald-800';
+
+        if (cat.id === '避雷警示') {
+          btnStyle = isActive
+            ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+            : 'bg-rose-50/70 text-rose-700 border-rose-200 hover:bg-rose-100';
+        } else if (cat.id === '我的收藏' && isActive) {
+          btnStyle = 'bg-rose-500 text-white border-rose-500 shadow-sm';
+        }
+
+        const badgeCount = cat.id === '我的收藏'
+          ? ` <span class="ml-1 opacity-85">(${state.favorites.size})</span>`
+          : '';
+
+        return `
+          <button
+            type="button"
+            data-category="${cat.id}"
+            class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold border transition cursor-pointer ${btnStyle}"
+          >
+            ${cat.label}${badgeCount}
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 渲染地區篩選按鈕
+     */
+    function renderRegionFilters() {
+      els.regionFilters.innerHTML = REGIONS.map(reg => {
+        const isActive = state.region === reg.id;
+        const btnStyle = isActive
+          ? 'bg-stone-800 text-white border-stone-800 shadow-xs'
+          : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-100';
+
+        return `
+          <button
+            type="button"
+            data-region="${reg.id}"
+            class="px-3 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${btnStyle}"
+          >
+            ${reg.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 渲染 2/27–3/1 狀態篩選列與統計進度
+     */
+    function renderStatusFilters() {
+      const counts = {
+        all: CAMPGROUNDS.length,
+        unmarked: 0,
+        available: 0,
+        checked: 0,
+        full: 0
+      };
+
+      CAMPGROUNDS.forEach(camp => {
+        const st = state.tripStatuses[camp.id] || 'unmarked';
+        counts[st] = (counts[st] || 0) + 1;
+      });
+
+      const markedTotal = counts.available + counts.checked + counts.full;
+      els.statusSummary.textContent = markedTotal > 0
+        ? `（已標記 ${markedTotal} 家：有空位 ${counts.available}、已找過 ${counts.checked}、已額滿 ${counts.full}）`
+        : '（尚未標記任何營區）';
+
+      // 隱藏已額滿按鈕外觀
+      if (state.hideFull) {
+        els.hideFullBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-stone-800 bg-stone-800 text-white transition cursor-pointer';
+        els.hideFullBtn.innerHTML = '<span>👁️</span><span>已隱藏額滿 (' + counts.full + ')</span>';
+      } else {
+        els.hideFullBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 transition cursor-pointer';
+        els.hideFullBtn.innerHTML = '<span>🙈</span><span>隱藏已額滿</span>';
+      }
+
+      // 清除標記按鈕顯示與兩段式確認文字
+      if (markedTotal > 0) {
+        els.clearStatusBtn.classList.remove('hidden');
+        els.clearStatusBtn.innerHTML = state.confirmClearStatus
+          ? '<span>⚠️</span><span>再按一次確認清空</span>'
+          : '<span>🗑️</span><span>清除標記</span>';
+      } else {
+        els.clearStatusBtn.classList.add('hidden');
+      }
+
+      els.statusFilters.innerHTML = STATUS_FILTERS.map(sf => {
+        const isActive = state.tripStatusFilter === sf.id;
+        const countVal = sf.id === '全部' ? counts.all : counts[sf.id];
+        const btnStyle = isActive
+          ? 'bg-emerald-700 text-white border-emerald-700 shadow-xs'
+          : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-100';
+
+        return `
+          <button
+            type="button"
+            data-status-filter="${sf.id}"
+            class="px-3 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${btnStyle}"
+          >
+            ${sf.label} <span class="opacity-75">(${countVal})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 渲染推薦營區卡片列表
+     */
+    function renderCamps() {
+      const filtered = getFilteredCampgrounds();
+      els.resultCount.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        els.campsGrid.innerHTML = '';
+        els.emptyState.classList.remove('hidden');
+        return;
+      }
+
+      els.emptyState.classList.add('hidden');
+      els.campsGrid.innerHTML = filtered.map(camp => {
+        const isFav = state.favorites.has(camp.id);
+        const tripStatus = state.tripStatuses[camp.id] || '';
+        const isFull = tripStatus === 'full';
+        const isAvailable = tripStatus === 'available';
+
+        let cardBorder = 'border-stone-200/90 hover:border-emerald-300';
+        if (isAvailable) {
+          cardBorder = 'border-emerald-400 ring-1 ring-emerald-200 bg-emerald-50/20';
+        } else if (isFull) {
+          cardBorder = 'border-stone-200 bg-stone-50/80 opacity-65 hover:opacity-95';
+        }
+
+        const featureBadges = camp.features.map(f => `
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-100">
+            ${escapeHTML(f)}
+          </span>
+        `).join('');
+
+        const cautionBlock = camp.caution ? `
+          <div class="mt-3 p-2.5 rounded-2xl bg-amber-50/90 border border-amber-200/80 text-xs text-amber-900 leading-relaxed flex items-start gap-1.5">
+            <span class="shrink-0">💡</span>
+            <span>${escapeHTML(camp.caution)}</span>
+          </div>
+        ` : '';
+
+        const statusButtons = TRIP_STATUS_OPTIONS.map(opt => {
+          const active = tripStatus === opt.id;
+          return `
+            <button
+              type="button"
+              data-trip-status="${opt.id}"
+              data-camp-id="${camp.id}"
+              class="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold border transition cursor-pointer ${active ? opt.activeClass : opt.idleClass}"
+            >
+              <span>${opt.icon}</span>
+              <span>${opt.label}</span>
+            </button>
+          `;
+        }).join('');
+
+        const externalLinkBtn = camp.url ? `
+          <a
+            href="${escapeHTML(camp.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition"
+          >
+            <span>🔗</span>
+            <span>${escapeHTML(camp.urlLabel || '前往官網')}</span>
+          </a>
+        ` : '';
+
+        const mapGuideBtn = camp.mapGuide ? `
+          <button
+            type="button"
+            data-map-guide-id="${camp.id}"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold transition cursor-pointer"
+          >
+            <span>🗺️</span>
+            <span>營區配置與分區導覽</span>
+          </button>
+        ` : '';
+
+        const googleMapQuery = encodeURIComponent(`${camp.subRegion.replace(/・/g, '')} ${camp.name.replace(/[🌟👍🔥🏆🔁]/g, '').trim()} 露營區`);
+
+        return `
+          <article class="bg-white rounded-3xl border shadow-xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden ${cardBorder}">
+            <div class="p-5">
+              <!-- 卡片標頭：地區標籤 + 收藏按鈕 -->
+              <div class="flex items-start justify-between gap-2">
+                <div class="space-y-1">
+                  <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-stone-500">
+                    <span class="px-2 py-0.5 rounded-lg bg-stone-100 text-stone-700">${escapeHTML(camp.subRegion)}</span>
+                    ${isAvailable ? '<span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800">✅ 2/27有空位</span>' : ''}
+                    ${isFull ? '<span class="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-700">❌ 已額滿</span>' : ''}
+                  </div>
+                  <h3 class="text-lg font-bold text-stone-900 leading-snug ${isFull ? 'line-through text-stone-500' : ''}">
+                    ${escapeHTML(camp.name)}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  data-fav-id="${camp.id}"
+                  aria-label="${isFav ? '取消收藏' : '加入收藏'}"
+                  class="shrink-0 w-9 h-9 rounded-2xl border flex items-center justify-center text-base transition cursor-pointer ${isFav ? 'bg-rose-50 border-rose-200 text-rose-500' : 'bg-stone-50 border-stone-200 text-stone-400 hover:text-rose-500 hover:bg-rose-50'}"
+                >
+                  ${isFav ? '❤️' : '🤍'}
+                </button>
+              </div>
+
+              <!-- 特色標籤 -->
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                ${featureBadges}
+              </div>
+
+              <!-- 露友推薦筆記與小提醒 -->
+              <p class="mt-3 text-sm text-stone-600 leading-relaxed">${escapeHTML(camp.note)}</p>
+              ${cautionBlock}
+            </div>
+
+            <!-- 卡片底部：2/27–3/1 狀態標記、官網連結與地圖搜尋 -->
+            <div class="px-5 py-3.5 bg-stone-50/80 border-t border-stone-100 space-y-2.5">
+              <div class="flex items-center gap-1.5">
+                ${statusButtons}
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${externalLinkBtn}
+                  ${mapGuideBtn}
+                </div>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=${googleMapQuery}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-medium text-stone-500 hover:text-emerald-700 transition ml-auto"
+                >
+                  <span>📍</span>
+                  <span>Google 地圖</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 渲染避雷與安全警示專區
+     */
+    function renderWarnings() {
+      // 1. 重大安全意外
+      els.warningAccidentsList.innerHTML = WARNINGS.accidents.map(item => `
+        <div class="rounded-2xl bg-rose-50/50 border border-rose-200/80 p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-rose-950 text-base">${escapeHTML(item.name)}</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800">
+              ${escapeHTML(item.date)}
+            </span>
+          </div>
+          <div class="text-xs font-medium text-rose-700">📍 ${escapeHTML(item.region)}</div>
+          <p class="text-sm text-stone-700 leading-relaxed">${escapeHTML(item.summary)}</p>
+        </div>
+      `).join('');
+
+      // 2. 露友不推薦／避雷名單
+      els.warningAvoidList.innerHTML = WARNINGS.avoid.map(item => `
+        <div class="rounded-2xl bg-amber-50/50 border border-amber-200/80 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-amber-950 text-base">${escapeHTML(item.name)}</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900">
+              ${escapeHTML(item.region)}
+            </span>
+          </div>
+          <div class="text-xs font-semibold text-amber-800">⚠️ 主要避雷原因：${escapeHTML(item.reason)}</div>
+          <ul class="space-y-1.5 text-sm text-stone-700 list-disc pl-4 leading-relaxed">
+            ${item.details.map(d => `<li>${escapeHTML(d)}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      // 3. 已歇業／即將結束營業
+      els.warningClosedList.innerHTML = WARNINGS.closed.map(item => `
+        <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-stone-800 text-base">${escapeHTML(item.name)}</h3>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-stone-200 text-stone-700">
+              ${escapeHTML(item.status)}
+            </span>
+          </div>
+          <div class="text-xs text-stone-500">📍 ${escapeHTML(item.region)}</div>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${escapeHTML(item.note)}</p>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * 開啟營區配置與分區導覽互動視窗（例如：赫利豐岳）
+     */
+    function openMapModal(campId) {
+      const camp = CAMPGROUNDS.find(c => c.id === campId);
+      if (!camp || !camp.mapGuide) return;
+
+      const guide = camp.mapGuide;
+      els.mapModalName.textContent = `${camp.name} — 營區配置與分區導覽`;
+      els.mapModalSubtitle.textContent = guide.elevation;
+
+      const facilityPills = guide.facilities.map(fac => `
+        <span class="px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-800 text-xs font-medium">
+          ${escapeHTML(fac)}
+        </span>
+      `).join('');
+
+      const zoneCards = guide.zones.map(z => `
+        <div class="rounded-2xl border border-stone-200 bg-stone-50/70 p-3.5 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-stone-900 text-sm">${escapeHTML(z.name)}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">
+              ${escapeHTML(z.count)}
+            </span>
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">${escapeHTML(z.desc)}</p>
+        </div>
+      `).join('');
+
+      els.mapModalBody.innerHTML = `
+        <!-- 相對位置簡易示意圖 -->
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 p-4 space-y-3">
+          <div class="flex items-center justify-between text-xs font-semibold text-emerald-900">
+            <span>🧭 園區相對位置示意（依據官方配置圖整理）</span>
+            <span class="text-emerald-700">⬆️ 上方為森林步道</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-semibold">
+            <div class="bg-white/90 rounded-xl p-2 border border-emerald-200 text-emerald-900">🌲 森林步道<br/><span class="text-stone-500 font-normal">群言區(4帳)</span></div>
+            <div class="bg-white/90 rounded-xl p-2 border border-emerald-200 text-emerald-900">🅿️ 上方停車<br/><span class="text-stone-500 font-normal">川山區(7帳)・神殿帳(1)</span></div>
+            <div class="bg-white/90 rounded-xl p-2 border border-emerald-200 text-emerald-900">👑 VIP區(1帳)<br/><span class="text-sky-700 font-normal">澄月池・戲水池</span></div>
+
+            <div class="bg-white/90 rounded-xl p-2 border border-emerald-200 text-emerald-900">⛺ 星球A區(3帳)<br/><span class="text-stone-500 font-normal">舞鶴區(6帳)・戲沙坑</span></div>
+            <div class="bg-sky-50 rounded-xl p-2 border border-sky-200 text-sky-900">🌿 生態池<br/><span class="text-stone-600 font-normal">🚻 主衛浴・活動區</span></div>
+            <div class="bg-white/90 rounded-xl p-2 border border-emerald-200 text-emerald-900">⛺ 星球B區(1帳)<br/><span class="text-stone-500 font-normal">拱星區(5帳包區)</span></div>
+
+            <div class="bg-amber-50 rounded-xl p-2 border border-amber-200 text-amber-900">🏠 營本部<br/><span class="text-stone-600 font-normal">馬舍・果園</span></div>
+            <div class="bg-rose-50 rounded-xl p-2 border border-rose-200 text-rose-800">🚗 營區入口<br/><span class="text-stone-600 font-normal">左右兩側停車場</span></div>
+            <div class="bg-white/90 rounded-xl p-2 border border-emerald-200 text-emerald-900">⛺ 賀蘭區(7帳)<br/><span class="text-stone-500 font-normal">🚻 右側衛浴</span></div>
+          </div>
+        </div>
+
+        <!-- 園區設施 -->
+        <div class="space-y-2">
+          <h4 class="text-sm font-bold text-stone-800">園區主要設施</h4>
+          <div class="flex flex-wrap gap-1.5">${facilityPills}</div>
+        </div>
+
+        <!-- 9 大營位分區明細 -->
+        <div class="space-y-2">
+          <h4 class="text-sm font-bold text-stone-800">各區營位與帳數一覽（共 9 區）</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">${zoneCards}</div>
+        </div>
+
+        ${camp.url ? `
+          <div class="pt-2 flex justify-end">
+            <a
+              href="${escapeHTML(camp.url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition"
+            >
+              <span>🔗</span>
+              <span>前往愛露營查看完整介紹與訂位</span>
+            </a>
+          </div>
+        ` : ''}
+      `;
+
+      els.mapModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    /**
+     * 關閉營區配置互動視窗
+     */
+    function closeMapModal() {
+      els.mapModal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    /**
+     * 複製文字到剪貼簿（相容 iFrame 環境）
+     */
+    function copyTextFallback(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製收藏清單，可直接貼到 LINE 群組分享！', '📋');
+      } catch (err) {
+        console.error('複製失敗:', err);
+        showToast('複製失敗，請手動選取文字', '⚠️');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * 統一更新整體介面狀態
+     */
+    function updateUI() {
+      updateSyncBadge();
+      els.statTotalCamps.textContent = CAMPGROUNDS.length;
+      els.statFavCount.textContent = state.favorites.size;
+      els.statWarnCount.textContent =
+        WARNINGS.accidents.length + WARNINGS.avoid.length + WARNINGS.closed.length;
+
+      // 搜尋清除鈕與警示檢查
+      if (state.search.trim()) {
+        els.clearSearchBtn.classList.remove('hidden');
+      } else {
+        els.clearSearchBtn.classList.add('hidden');
+      }
+      checkSearchWarnings(state.search);
+
+      renderCategoryFilters();
+      renderRegionFilters();
+      renderStatusFilters();
+
+      const isWarningTab = state.category === '避雷警示';
+      els.regionFilterWrapper.classList.toggle('hidden', isWarningTab);
+      els.statusFilterWrapper.classList.toggle('hidden', isWarningTab);
+      els.listToolbar.classList.toggle('hidden', isWarningTab);
+      els.campsSection.classList.toggle('hidden', isWarningTab);
+      els.warningsSection.classList.toggle('hidden', !isWarningTab);
+
+      if (!isWarningTab) {
+        renderCamps();
+
+        // 顯示「一鍵複製收藏清單」按鈕
+        if (state.favorites.size > 0 && (state.category === '我的收藏' || state.category === '全部')) {
+          els.copyFavsBtn.classList.remove('hidden');
+        } else {
+          els.copyFavsBtn.classList.add('hidden');
+        }
+
+        // 顯示「重設篩選」按鈕
+        const hasFilters =
+          state.search.trim() !== '' ||
+          state.category !== '全部' ||
+          state.region !== '全部' ||
+          state.tripStatusFilter !== '全部' ||
+          state.hideFull;
+        els.resetFiltersBtn.classList.toggle('hidden', !hasFilters);
+      }
+    }
+
+    /**
+     * 重設所有篩選條件
+     */
+    function resetFilters() {
+      state.search = '';
+      state.category = '全部';
+      state.region = '全部';
+      state.tripStatusFilter = '全部';
+      state.hideFull = false;
+      els.searchInput.value = '';
+      updateUI();
+    }
+
+    // ================= 事件監聽綁定 =================
+
+    // 搜尋輸入
+    els.searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      updateUI();
+    });
+
+    els.clearSearchBtn.addEventListener('click', () => {
+      state.search = '';
+      els.searchInput.value = '';
+      els.searchInput.focus();
+      updateUI();
+    });
+
+    // 頂部快捷按鈕
+    els.headerFavBtn.addEventListener('click', () => {
+      state.category = '我的收藏';
+      updateUI();
+    });
+
+    els.headerWarnBtn.addEventListener('click', () => {
+      state.category = '避雷警示';
+      updateUI();
+    });
+
+    els.jumpWarningTabBtn.addEventListener('click', () => {
+      state.category = '避雷警示';
+      updateUI();
+    });
+
+    // 分類按鈕點擊（事件委派）
+    els.categoryFilters.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-category]');
+      if (!btn) return;
+      state.category = btn.dataset.category;
+      updateUI();
+    });
+
+    // 地區按鈕點擊（事件委派）
+    els.regionFilters.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-region]');
+      if (!btn) return;
+      state.region = btn.dataset.region;
+      updateUI();
+    });
+
+    // 2/27–3/1 狀態篩選按鈕點擊（事件委派）
+    els.statusFilters.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-status-filter]');
+      if (!btn) return;
+      state.tripStatusFilter = btn.dataset.statusFilter;
+      updateUI();
+    });
+
+    // 切換隱藏已額滿
+    els.hideFullBtn.addEventListener('click', () => {
+      state.hideFull = !state.hideFull;
+      updateUI();
+    });
+
+    // 兩段式安全清除 2/27–3/1 所有標記
+    els.clearStatusBtn.addEventListener('click', async () => {
+      if (!state.confirmClearStatus) {
+        state.confirmClearStatus = true;
+        renderStatusFilters();
+        clearTimeout(clearStatusTimer);
+        clearStatusTimer = setTimeout(() => {
+          state.confirmClearStatus = false;
+          renderStatusFilters();
+        }, 3000);
+        return;
+      }
+
+      clearTimeout(clearStatusTimer);
+      state.confirmClearStatus = false;
+      const markedIds = Object.keys(state.tripStatuses);
+      state.tripStatuses = {};
+      saveLocalFallback();
+      showToast('已清除所有 2/27–3/1 查詢標記', '🗑️');
+      updateUI();
+
+      if (!db || !state.user || markedIds.length === 0) return;
+      try {
+        await Promise.all(
+          markedIds.map(id =>
+            deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'tripStatuses0227', String(id)))
+          )
+        );
+      } catch (err) {
+        console.error('清除共享標記失敗:', err);
+        showToast('部分雲端標記清除失敗，請稍後再試', '⚠️');
+      }
+    });
+
+    // 卡片收藏、2/27–3/1 狀態標記與營區導覽按鈕點擊（事件委派）
+    els.campsGrid.addEventListener('click', (e) => {
+      const favBtn = e.target.closest('[data-fav-id]');
+      if (favBtn) {
+        toggleFavorite(Number(favBtn.dataset.favId));
+        return;
+      }
+
+      const statusBtn = e.target.closest('[data-trip-status]');
+      if (statusBtn) {
+        toggleCampTripStatus(Number(statusBtn.dataset.campId), statusBtn.dataset.tripStatus);
+        return;
+      }
+
+      const mapBtn = e.target.closest('[data-map-guide-id]');
+      if (mapBtn) {
+        openMapModal(Number(mapBtn.dataset.mapGuideId));
+      }
+    });
+
+    // 一鍵複製收藏清單
+    els.copyFavsBtn.addEventListener('click', () => {
+      const favCamps = CAMPGROUNDS.filter(c => state.favorites.has(c.id));
+      if (favCamps.length === 0) return;
+
+      const statusLabelMap = {
+        available: '【✅ 2/27有空位】',
+        checked: '【👀 已找過】',
+        full: '【❌ 已額滿】'
+      };
+
+      const lines = [
+        `⛺ 我的台灣露營區口袋名單（共 ${favCamps.length} 家｜2/27–3/1）`,
+        '--------------------------------'
+      ];
+
+      favCamps.forEach((c, idx) => {
+        const stTag = statusLabelMap[state.tripStatuses[c.id]] || '';
+        const urlPart = c.url ? `\n   🔗 ${c.url}` : '';
+        lines.push(`${idx + 1}. [${c.subRegion}] ${c.name} ${stTag}\n   特色：${c.features.join('、')}${urlPart}`);
+      });
+
+      copyTextFallback(lines.join('\n'));
+    });
+
+    // 重設篩選按鈕
+    els.resetFiltersBtn.addEventListener('click', resetFilters);
+    els.emptyResetBtn.addEventListener('click', resetFilters);
+
+    // 營區導覽視窗關閉事件
+    els.closeMapModalBtn.addEventListener('click', closeMapModal);
+    els.mapModal.addEventListener('click', (e) => {
+      if (e.target === els.mapModal) {
+        closeMapModal();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !els.mapModal.classList.contains('hidden')) {
+        closeMapModal();
+      }
+    });
+
+    // 啟動初始化
+    loadLocalFallback();
+    renderWarnings();
+    updateUI();
+    initCloudSync();
+  </script>
+</body>
+</html>
