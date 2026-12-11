@@ -40,13 +40,13 @@
         <div class="space-y-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-emerald-100 text-xs font-medium tracking-wide">
             <span>⛺</span>
-            <span>露友口碑彙整 × 2/27–3/1 找營區協作看板</span>
+            <span>露友口碑彙整 × 台灣露營區推薦清單</span>
           </div>
           <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
             台灣露營區推薦與安全避雷指南
           </h1>
           <p class="text-emerald-100/90 text-sm sm:text-base max-w-2xl leading-relaxed">
-            收錄露友真實推薦的衛浴優良、親子放電與高評價營區，並附有避雷、歇業與安全警示，支援多人即時標記 2/27–3/1 空位查詢進度與營區備註。
+            收錄露友真實推薦的衛浴優良、親子放電與高評價營區，並附有避雷、歇業與安全警示，支援關鍵字搜尋、地區篩選與收藏清單。
           </p>
         </div>
 
@@ -90,7 +90,7 @@
         <input
           id="search-input"
           type="text"
-          placeholder="搜尋營區名稱、縣市鄉鎮、備註或特色（例如：滑水道、親子衛浴、赫利豐岳、包區...）"
+          placeholder="搜尋營區名稱、縣市鄉鎮或特色（例如：滑水道、親子衛浴、沙坑、寄居蟹...）"
           class="w-full pl-11 pr-14 py-3 rounded-2xl bg-stone-50 border border-stone-200 text-stone-800 placeholder-stone-400 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
         />
         <button
@@ -134,53 +134,6 @@
         <div class="text-xs font-semibold text-stone-500 uppercase tracking-wider">依台灣地區篩選</div>
         <div id="region-filters" class="flex flex-wrap gap-2"></div>
       </div>
-
-      <!-- 2/27–3/1 找營區狀態篩選（檢視避雷專區時自動隱藏） -->
-      <div id="status-filter-wrapper" class="pt-3 border-t border-stone-100 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-semibold text-stone-600 uppercase tracking-wider">📅 2/27–3/1 找營區查詢進度</span>
-            <span id="status-summary" class="text-xs text-stone-500"></span>
-            <span id="sync-status-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-              <span>🔄</span>
-              <span>連線同步中...</span>
-            </span>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              id="hide-full-btn"
-              type="button"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 transition cursor-pointer"
-            >
-              <span>🙈</span>
-              <span>隱藏已額滿</span>
-            </button>
-            <button
-              id="hide-not-interested-btn"
-              type="button"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 transition cursor-pointer"
-            >
-              <span>🙅</span>
-              <span>隱藏沒興趣</span>
-            </button>
-            <button
-              id="clear-status-btn"
-              type="button"
-              class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition cursor-pointer"
-            >
-              <span>🗑️</span>
-              <span>清除空位標記</span>
-            </button>
-          </div>
-        </div>
-        <div id="status-filters" class="flex flex-wrap gap-2"></div>
-        <!-- 多人同步識別碼顯示 -->
-        <div id="sync-user-bar" class="hidden pt-1 text-[11px] text-stone-400 flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span>👥 所有開啟此網頁的同行親友會即時共享「空位標記、備註、有去過與沒興趣」</span>
-          <span class="text-stone-300">|</span>
-          <span>你的連線識別碼：<code id="sync-user-id" class="px-1.5 py-0.5 rounded bg-stone-100 text-stone-600 break-all"></code></span>
-        </div>
-      </div>
     </section>
 
     <!-- 列表工具列（顯示筆數與收藏複製操作） -->
@@ -220,7 +173,7 @@
         <div class="text-4xl">🏕️</div>
         <h3 class="text-lg font-bold text-stone-800">找不到符合條件的營區</h3>
         <p class="text-sm text-stone-500 max-w-md mx-auto">
-          可以試著清除搜尋關鍵字、取消「隱藏已額滿／沒興趣」，或切換其他地區與特色分類。
+          可以試著清除搜尋關鍵字，或切換其他地區與特色分類。
         </p>
         <button
           id="empty-reset-btn"
@@ -331,81 +284,6 @@
     </div>
   </div>
 
-  <!-- 營區備註編輯互動視窗（避免多人即時更新時中斷輸入） -->
-  <div
-    id="memo-modal"
-    class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-stone-200">
-      <div class="px-5 py-4 bg-emerald-900 text-white flex items-center justify-between gap-3">
-        <div>
-          <h3 id="memo-modal-title" class="text-base sm:text-lg font-bold">📝 編輯營區備註</h3>
-          <p class="text-xs text-emerald-100/90 mt-0.5">記錄剩餘區域、帳數、聯絡進度或個人筆記（全員即時同步）</p>
-        </div>
-        <button
-          id="close-memo-modal-btn"
-          type="button"
-          class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white text-lg transition cursor-pointer"
-          aria-label="關閉備註視窗"
-        >
-          ✕
-        </button>
-      </div>
-      <div class="p-5 space-y-4">
-        <div class="space-y-1.5">
-          <div class="text-xs font-semibold text-stone-500">常用快速輸入</div>
-          <div id="memo-quick-tags" class="flex flex-wrap gap-1.5">
-            <button type="button" data-quick-text="已問營主，" class="px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-emerald-50 hover:text-emerald-800 text-stone-700 text-xs font-medium transition cursor-pointer">＋ 已問營主</button>
-            <button type="button" data-quick-text="A區剩 帳" class="px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-emerald-50 hover:text-emerald-800 text-stone-700 text-xs font-medium transition cursor-pointer">＋ A區剩 _ 帳</button>
-            <button type="button" data-quick-text="包區有空位" class="px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-emerald-50 hover:text-emerald-800 text-stone-700 text-xs font-medium transition cursor-pointer">＋ 包區有空位</button>
-            <button type="button" data-quick-text="可夜衝" class="px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-emerald-50 hover:text-emerald-800 text-stone-700 text-xs font-medium transition cursor-pointer">＋ 可夜衝</button>
-            <button type="button" data-quick-text="已排候補" class="px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-emerald-50 hover:text-emerald-800 text-stone-700 text-xs font-medium transition cursor-pointer">＋ 已排候補</button>
-            <button type="button" data-quick-text="等待回覆中" class="px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-emerald-50 hover:text-emerald-800 text-stone-700 text-xs font-medium transition cursor-pointer">＋ 等待回覆中</button>
-          </div>
-        </div>
-
-        <div class="space-y-1.5">
-          <label for="memo-textarea" class="text-xs font-semibold text-stone-600">備註內容</label>
-          <textarea
-            id="memo-textarea"
-            rows="4"
-            maxlength="300"
-            placeholder="例如：已私訊粉專，2/27-3/1 舞鶴區剩 2 帳、拱星包區已滿，一帳 $1,200..."
-            class="w-full rounded-2xl bg-stone-50 border border-stone-200 p-3.5 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition resize-none"
-          ></textarea>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 pt-1">
-          <button
-            id="delete-memo-btn"
-            type="button"
-            class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition cursor-pointer"
-          >
-            🗑️ 清空備註
-          </button>
-          <div class="flex items-center gap-2">
-            <button
-              id="cancel-memo-btn"
-              type="button"
-              class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition cursor-pointer"
-            >
-              取消
-            </button>
-            <button
-              id="save-memo-btn"
-              type="button"
-              class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer"
-            >
-              💾 儲存備註
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- 輕量提示訊息 Toast -->
   <div
     id="toast"
@@ -418,29 +296,9 @@
   </div>
 
   <!-- 應用程式主邏輯 -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+  <script>
     /**
-     * 專屬 Firebase 雲端資料庫設定（部署至 GitHub Pages / Netlify 時可即時多人同步）
-     */
-    const CUSTOM_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyBhP3viYtUcEvSin_Tc_d3Vctuih64BSlo",
-      authDomain: "camping-0227.firebaseapp.com",
-      projectId: "camping-0227",
-      storageBucket: "camping-0227.firebasestorage.app",
-      messagingSenderId: "1054943031677",
-      appId: "1:1054943031677:web:546d5654eb0e747af81c14"
-    };
-
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'taiwan-camping-guide-shared';
-    const LOCAL_FAVS_KEY = 'tw_camping_favorites_v1';
-    const LOCAL_STATUS_KEY = 'tw_camping_trip_0227_v1';
-
-    /**
-     * 推薦營區完整資料庫（共 61 個露友推薦營區）
+     * 推薦營區完整資料庫（共 60 個露友推薦營區）
      */
     const CAMPGROUNDS = [
       // ===== 北部（新北 / 桃園 / 新竹） =====
@@ -573,32 +431,6 @@
         categories: ['衛浴優良'],
         features: ['衛浴設備優'],
         note: '衛浴空間維護優良，深受重視洗澡體驗的露友喜愛。'
-      },
-      {
-        id: 15,
-        name: '赫利豐岳',
-        region: '苗栗',
-        subRegion: '苗栗・南庄',
-        categories: ['衛浴優良', '親子設施'],
-        features: ['衛浴設備優', '海拔300m', '戲沙坑/戲水池', '生態池/馬舍'],
-        note: '位於苗栗南庄、海拔約 300 公尺。衛浴優良且園區設施多元，包含森林步道、戲沙坑、戲水池、澄月池、生態池、馬舍與果園。',
-        url: 'https://tw-camping.tw/hotel_info.asp?hid=237',
-        urlLabel: '愛露營介紹與訂位',
-        mapGuide: {
-          elevation: '海拔 300 公尺（苗栗・南庄）',
-          facilities: ['🌲 森林步道', '🏖️ 戲沙坑', '💦 戲水池', '🐟 澄月池', '🌿 生態池', '🐎 馬舍', '🍊 果園', '🎪 活動區', '🅿️ 多處停車區'],
-          zones: [
-            { name: '星球A區', count: '3 帳', desc: '位於營本部左上方，特色圓頂星球帳區域，鄰近衛浴。' },
-            { name: '舞鶴區', count: '6 帳', desc: '位於營本部與活動區上方，靠近戲沙坑與主衛浴。' },
-            { name: '群言區', count: '4 帳', desc: '位於園區中上方森林步道旁，視野佳。' },
-            { name: '川山區', count: '7 帳', desc: '位於園區中央偏上，緊鄰生態池與主衛浴。' },
-            { name: '神殿帳', count: '1 帳', desc: '位於川山區下方，鄰近生態池。' },
-            { name: 'VIP區', count: '1 帳', desc: '位於園區最右上方，隱密性高，近澄月池與戲水池。' },
-            { name: '星球B區', count: '1 帳', desc: '位於澄月池與戲水池下方，獨立 1 帳特色星球帳。' },
-            { name: '拱星區', count: '5 帳包區', desc: '位於星球B區下方，適合好友小團 5 帳包區。' },
-            { name: '賀蘭區', count: '7 帳', desc: '位於入口右側上方，鄰近右側停車區與衛浴。' }
-          ]
-        }
       },
       {
         id: 16,
@@ -1048,6 +880,17 @@
       ],
       avoid: [
         {
+          name: '赫利豐岳',
+          region: '苗栗・南庄',
+          reason: '營主超收引發爭執、擅自塞夜衝客人進包區、浴廁不夠乾淨',
+          details: [
+            '超收與包區爭議：露友反映營主超收與大家吵起來；已包區卻在未經詢問下，被營主擅自安排「硬要夜衝」的懶人帳客人進來搭帳。',
+            '浴廁與收費觀感差：浴廁不算乾淨（但滿勤著收垃圾）；懶人帳 12 點離營詢問能否晚點離開，竟被要求另收「遊園費 100 元」。',
+            '馬舍旁動線不便：訂在馬舍旁的區域，早上清理馬舍 40 分鐘會放馬出來散步，所有食物都必須收好，因為馬會跑來吃跟聞。',
+            '露友總結：若只想花遊園費 100 元看馬和羊可以，但若想要舒服露營體驗非常差。'
+          ]
+        },
+        {
           name: '山視界露營區',
           region: '苗栗・泰安',
           reason: '衛浴熱水不穩、排水積水與護草墊爭議',
@@ -1108,59 +951,12 @@
       { id: '其他地區', label: '其他地區' }
     ];
 
-    const TRIP_STATUS_OPTIONS = [
-      {
-        id: 'available',
-        icon: '✅',
-        label: '有空位',
-        activeClass: 'bg-emerald-600 text-white border-emerald-600 shadow-xs',
-        idleClass: 'bg-white text-stone-600 border-stone-200 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200'
-      },
-      {
-        id: 'checked',
-        icon: '👀',
-        label: '已找過',
-        activeClass: 'bg-amber-500 text-white border-amber-500 shadow-xs',
-        idleClass: 'bg-white text-stone-600 border-stone-200 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200'
-      },
-      {
-        id: 'full',
-        icon: '❌',
-        label: '已額滿',
-        activeClass: 'bg-rose-600 text-white border-rose-600 shadow-xs',
-        idleClass: 'bg-white text-stone-600 border-stone-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200'
-      }
-    ];
-
-    const STATUS_FILTERS = [
-      { id: '全部', label: '全部狀態' },
-      { id: 'unmarked', label: '⬜ 尚未確認' },
-      { id: 'available', label: '✅ 有空位' },
-      { id: 'checked', label: '👀 已找過' },
-      { id: 'full', label: '❌ 已額滿' },
-      { id: 'hasMemo', label: '📝 有備註' },
-      { id: 'visited', label: '🏕️ 有去過' },
-      { id: 'notInterested', label: '🙅 沒興趣' }
-    ];
-
-    // 雲端同步實例參考
-    let db = null;
-    let auth = null;
-
     // 應用程式狀態
     const state = {
       search: '',
       category: '全部',
       region: '全部',
-      tripStatusFilter: '全部',
-      hideFull: false,
-      hideNotInterested: false,
-      favorites: new Set(),
-      tripStatuses: {}, // { [campId]: { status: '', visited: false, notInterested: false, memo: '' } }
-      editingMemoCampId: null,
-      confirmClearStatus: false,
-      user: null,
-      syncStatus: 'connecting' // 'connecting' | 'connected' | 'offline' | 'error'
+      favorites: new Set()
     };
 
     // DOM 元素參考
@@ -1178,15 +974,6 @@
       categoryFilters: document.getElementById('category-filters'),
       regionFilterWrapper: document.getElementById('region-filter-wrapper'),
       regionFilters: document.getElementById('region-filters'),
-      statusFilterWrapper: document.getElementById('status-filter-wrapper'),
-      statusFilters: document.getElementById('status-filters'),
-      statusSummary: document.getElementById('status-summary'),
-      syncStatusBadge: document.getElementById('sync-status-badge'),
-      syncUserBar: document.getElementById('sync-user-bar'),
-      syncUserId: document.getElementById('sync-user-id'),
-      hideFullBtn: document.getElementById('hide-full-btn'),
-      hideNotInterestedBtn: document.getElementById('hide-not-interested-btn'),
-      clearStatusBtn: document.getElementById('clear-status-btn'),
       listToolbar: document.getElementById('list-toolbar'),
       resultCount: document.getElementById('result-count'),
       copyFavsBtn: document.getElementById('copy-favs-btn'),
@@ -1206,88 +993,10 @@
       mapModalName: document.getElementById('map-modal-name'),
       mapModalSubtitle: document.getElementById('map-modal-subtitle'),
       mapModalBody: document.getElementById('map-modal-body'),
-      closeMapModalBtn: document.getElementById('close-map-modal-btn'),
-      memoModal: document.getElementById('memo-modal'),
-      memoModalTitle: document.getElementById('memo-modal-title'),
-      memoTextarea: document.getElementById('memo-textarea'),
-      memoQuickTags: document.getElementById('memo-quick-tags'),
-      saveMemoBtn: document.getElementById('save-memo-btn'),
-      deleteMemoBtn: document.getElementById('delete-memo-btn'),
-      cancelMemoBtn: document.getElementById('cancel-memo-btn'),
-      closeMemoModalBtn: document.getElementById('close-memo-modal-btn')
+      closeMapModalBtn: document.getElementById('close-map-modal-btn')
     };
 
     let toastTimer = null;
-    let clearStatusTimer = null;
-
-    /**
-     * 將舊版純字串狀態與新版物件格式統一正規化
-     */
-    function normalizeCampMeta(raw) {
-      if (!raw) {
-        return { status: '', visited: false, notInterested: false, memo: '' };
-      }
-      if (typeof raw === 'string') {
-        return { status: raw, visited: false, notInterested: false, memo: '' };
-      }
-      return {
-        status: raw.status || '',
-        visited: Boolean(raw.visited),
-        notInterested: Boolean(raw.notInterested),
-        memo: typeof raw.memo === 'string' ? raw.memo : ''
-      };
-    }
-
-    /**
-     * 取得指定營區的正規化狀態與備註物件
-     */
-    function getCampMeta(campId) {
-      return normalizeCampMeta(state.tripStatuses[campId]);
-    }
-
-    /**
-     * 判斷營區狀態物件是否全部為空（可從資料庫移除）
-     */
-    function isCampMetaEmpty(meta) {
-      return !meta.status && !meta.visited && !meta.notInterested && !meta.memo.trim();
-    }
-
-    /**
-     * 從本機瀏覽器載入暫存資料（離線模式或等待雲端連線時使用）
-     */
-    function loadLocalFallback() {
-      try {
-        const savedFavs = JSON.parse(localStorage.getItem(LOCAL_FAVS_KEY) || '[]');
-        if (Array.isArray(savedFavs)) {
-          state.favorites = new Set(savedFavs);
-        }
-        const savedStatuses = JSON.parse(localStorage.getItem(LOCAL_STATUS_KEY) || '{}');
-        if (savedStatuses && typeof savedStatuses === 'object') {
-          const normalized = {};
-          Object.entries(savedStatuses).forEach(([id, val]) => {
-            const meta = normalizeCampMeta(val);
-            if (!isCampMetaEmpty(meta)) {
-              normalized[Number(id)] = meta;
-            }
-          });
-          state.tripStatuses = normalized;
-        }
-      } catch (err) {
-        console.warn('讀取本機暫存失敗:', err);
-      }
-    }
-
-    /**
-     * 將目前狀態寫入本機瀏覽器作為備份
-     */
-    function saveLocalFallback() {
-      try {
-        localStorage.setItem(LOCAL_FAVS_KEY, JSON.stringify([...state.favorites]));
-        localStorage.setItem(LOCAL_STATUS_KEY, JSON.stringify(state.tripStatuses));
-      } catch (err) {
-        console.warn('寫入本機暫存失敗:', err);
-      }
-    }
 
     /**
      * HTML 跳脫處理防止 XSS
@@ -1318,255 +1027,9 @@
     }
 
     /**
-     * 更新多人即時同步狀態徽章與連線識別碼
+     * 切換單一營區的收藏狀態
      */
-    function updateSyncBadge() {
-      const badge = els.syncStatusBadge;
-      if (!badge) return;
-
-      if (state.syncStatus === 'connected') {
-        badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>多人即時同步中</span>';
-      } else if (state.syncStatus === 'connecting') {
-        badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200';
-        badge.innerHTML = '<span>🔄</span><span>連線同步中...</span>';
-      } else if (state.syncStatus === 'offline') {
-        badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-600 border border-stone-200';
-        badge.innerHTML = '<span>⚪</span><span>本機暫存模式（未填入雲端設定）</span>';
-      } else {
-        badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200';
-        badge.innerHTML = '<span>⚠️</span><span>同步連線異常（改用本機暫存）</span>';
-      }
-
-      if (state.user && state.user.uid) {
-        els.syncUserId.textContent = state.user.uid;
-        els.syncUserBar.classList.remove('hidden');
-      } else {
-        els.syncUserBar.classList.add('hidden');
-      }
-    }
-
-    /**
-     * 初始化多人即時雲端同步（先完成身分驗證再訂閱資料）
-     */
-    async function initCloudSync() {
-      const useCustomConfig = Boolean(CUSTOM_FIREBASE_CONFIG);
-      let firebaseConfig = CUSTOM_FIREBASE_CONFIG;
-      if (!useCustomConfig && typeof __firebase_config !== 'undefined' && __firebase_config) {
-        try {
-          firebaseConfig = typeof __firebase_config === 'string'
-            ? JSON.parse(__firebase_config)
-            : __firebase_config;
-        } catch (err) {
-          console.error('解析雲端設定失敗:', err);
-        }
-      }
-
-      if (!firebaseConfig) {
-        state.syncStatus = 'offline';
-        updateSyncBadge();
-        return;
-      }
-
-      try {
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        let cred;
-        if (!useCustomConfig && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          cred = await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          cred = await signInAnonymously(auth);
-        }
-
-        state.user = cred.user;
-        if (!state.user) return;
-
-        updateSyncBadge();
-
-        // 訂閱公開共享的 2/27–3/1 營區查詢狀態、備註與個人標籤（所有人即時同步）
-        const sharedStatusCol = collection(db, 'artifacts', appId, 'public', 'data', 'tripStatuses0227');
-        onSnapshot(
-          sharedStatusCol,
-          (snapshot) => {
-            const nextStatuses = {};
-            snapshot.forEach((docSnap) => {
-              const data = docSnap.data();
-              const meta = normalizeCampMeta(data);
-              if (!isCampMetaEmpty(meta)) {
-                nextStatuses[Number(docSnap.id)] = meta;
-              }
-            });
-            state.tripStatuses = nextStatuses;
-            state.syncStatus = 'connected';
-            saveLocalFallback();
-            updateUI();
-          },
-          (error) => {
-            console.error('同步共享營區狀態失敗:', error);
-            state.syncStatus = 'error';
-            updateSyncBadge();
-          }
-        );
-
-        // 訂閱個人收藏清單（依使用者獨立保存）
-        const favDocRef = doc(db, 'artifacts', appId, 'users', state.user.uid, 'preferences', 'favorites');
-        onSnapshot(
-          favDocRef,
-          (docSnap) => {
-            if (docSnap.exists() && Array.isArray(docSnap.data().ids)) {
-              state.favorites = new Set(docSnap.data().ids);
-              saveLocalFallback();
-            }
-            updateUI();
-          },
-          (error) => {
-            console.error('同步個人收藏清單失敗:', error);
-          }
-        );
-      } catch (err) {
-        console.error('初始化即時同步失敗:', err);
-        state.syncStatus = 'error';
-        updateSyncBadge();
-      }
-    }
-
-    /**
-     * 將單一營區的狀態、標籤與備註同步至雲端資料庫
-     */
-    async function persistCampMeta(campId, nextMeta) {
-      const camp = CAMPGROUNDS.find(c => c.id === campId);
-      if (!camp) return;
-
-      const empty = isCampMetaEmpty(nextMeta);
-      if (empty) {
-        delete state.tripStatuses[campId];
-      } else {
-        state.tripStatuses[campId] = nextMeta;
-      }
-
-      saveLocalFallback();
-      updateUI();
-
-      if (!db || !state.user) return;
-      try {
-        const statusDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'tripStatuses0227', String(campId));
-        if (empty) {
-          await deleteDoc(statusDocRef);
-        } else {
-          await setDoc(statusDocRef, {
-            campId,
-            campName: camp.name,
-            status: nextMeta.status,
-            visited: nextMeta.visited,
-            notInterested: nextMeta.notInterested,
-            memo: nextMeta.memo,
-            updatedBy: state.user.uid,
-            updatedAt: Date.now()
-          });
-        }
-      } catch (err) {
-        console.error('更新共享狀態失敗:', err);
-        showToast('同步至雲端失敗，已先暫存於本機', '⚠️');
-      }
-    }
-
-    /**
-     * 切換單一營區的 2/27–3/1 訂位查詢狀態（多人即時同步）
-     */
-    async function toggleCampTripStatus(campId, nextStatus) {
-      const camp = CAMPGROUNDS.find(c => c.id === campId);
-      if (!camp) return;
-
-      const meta = getCampMeta(campId);
-      const isRemoving = meta.status === nextStatus;
-      meta.status = isRemoving ? '' : nextStatus;
-
-      if (isRemoving) {
-        showToast(`已取消「${camp.name}」的 2/27–3/1 標記`, '⬜');
-      } else {
-        const opt = TRIP_STATUS_OPTIONS.find(o => o.id === nextStatus);
-        showToast(`「${camp.name}」已標記為：${opt.label}`, opt.icon);
-      }
-
-      await persistCampMeta(campId, meta);
-    }
-
-    /**
-     * 切換「有去過」或「沒興趣」標記（多人即時同步）
-     */
-    async function toggleCampFlag(campId, flagKey) {
-      const camp = CAMPGROUNDS.find(c => c.id === campId);
-      if (!camp) return;
-
-      const meta = getCampMeta(campId);
-      meta[flagKey] = !meta[flagKey];
-
-      if (flagKey === 'visited') {
-        showToast(
-          meta.visited ? `「${camp.name}」已標記為：有去過` : `已取消「${camp.name}」的有去過標記`,
-          meta.visited ? '🏕️' : '⬜'
-        );
-      } else if (flagKey === 'notInterested') {
-        showToast(
-          meta.notInterested ? `「${camp.name}」已標記為：沒興趣` : `已取消「${camp.name}」的沒興趣標記`,
-          meta.notInterested ? '🙅' : '⬜'
-        );
-      }
-
-      await persistCampMeta(campId, meta);
-    }
-
-    /**
-     * 開啟備註編輯互動視窗
-     */
-    function openMemoModal(campId) {
-      const camp = CAMPGROUNDS.find(c => c.id === campId);
-      if (!camp) return;
-
-      const meta = getCampMeta(campId);
-      state.editingMemoCampId = campId;
-      els.memoModalTitle.textContent = `📝 ${camp.name} — 備註`;
-      els.memoTextarea.value = meta.memo || '';
-      els.memoModal.classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
-      setTimeout(() => els.memoTextarea.focus(), 50);
-    }
-
-    /**
-     * 關閉備註編輯互動視窗
-     */
-    function closeMemoModal() {
-      state.editingMemoCampId = null;
-      els.memoModal.classList.add('hidden');
-      document.body.classList.remove('overflow-hidden');
-    }
-
-    /**
-     * 儲存備註內容並同步至雲端
-     */
-    async function saveMemoFromModal(clearOnly = false) {
-      const campId = state.editingMemoCampId;
-      if (!campId) return;
-
-      const camp = CAMPGROUNDS.find(c => c.id === campId);
-      const meta = getCampMeta(campId);
-      const nextMemo = clearOnly ? '' : els.memoTextarea.value.trim();
-      meta.memo = nextMemo;
-
-      closeMemoModal();
-      showToast(
-        nextMemo ? `已儲存「${camp ? camp.name : ''}」的備註` : `已清空「${camp ? camp.name : ''}」的備註`,
-        nextMemo ? '📝' : '🗑️'
-      );
-      await persistCampMeta(campId, meta);
-    }
-
-    /**
-     * 切換單一營區的收藏狀態（依個人帳號獨立保存）
-     */
-    async function toggleFavorite(campId) {
+    function toggleFavorite(campId) {
       const camp = CAMPGROUNDS.find(c => c.id === campId);
       if (!camp) return;
 
@@ -1578,37 +1041,7 @@
         showToast(`已收藏「${camp.name}」`, '❤️');
       }
 
-      saveLocalFallback();
       updateUI();
-
-      if (!db || !state.user) return;
-      try {
-        const favDocRef = doc(db, 'artifacts', appId, 'users', state.user.uid, 'preferences', 'favorites');
-        await setDoc(favDocRef, {
-          ids: [...state.favorites],
-          updatedAt: Date.now()
-        });
-      } catch (err) {
-        console.error('同步個人收藏失敗:', err);
-      }
-    }
-
-    /**
-     * 清除所有 2/27–3/1 的空位狀態（保留備註、有去過與沒興趣）
-     */
-    async function clearAllTripStatuses() {
-      const targets = Object.entries(state.tripStatuses)
-        .map(([id, raw]) => ({ id: Number(id), meta: normalizeCampMeta(raw) }))
-        .filter(item => Boolean(item.meta.status));
-
-      if (targets.length === 0) return;
-
-      for (const item of targets) {
-        item.meta.status = '';
-        await persistCampMeta(item.id, item.meta);
-      }
-
-      showToast('已清除全部 2/27–3/1 空位標記（備註與其他標籤已保留）', '🗑️');
     }
 
     /**
@@ -1663,32 +1096,6 @@
           return false;
         }
 
-        const meta = getCampMeta(camp.id);
-        const campStatus = meta.status || 'unmarked';
-
-        if (state.hideFull && campStatus === 'full') {
-          return false;
-        }
-        if (state.hideNotInterested && meta.notInterested) {
-          return false;
-        }
-
-        if (state.tripStatusFilter === 'unmarked' && campStatus !== 'unmarked') {
-          return false;
-        } else if (state.tripStatusFilter === 'available' && campStatus !== 'available') {
-          return false;
-        } else if (state.tripStatusFilter === 'checked' && campStatus !== 'checked') {
-          return false;
-        } else if (state.tripStatusFilter === 'full' && campStatus !== 'full') {
-          return false;
-        } else if (state.tripStatusFilter === 'hasMemo' && !meta.memo.trim()) {
-          return false;
-        } else if (state.tripStatusFilter === 'visited' && !meta.visited) {
-          return false;
-        } else if (state.tripStatusFilter === 'notInterested' && !meta.notInterested) {
-          return false;
-        }
-
         if (q) {
           const searchable = [
             camp.name,
@@ -1697,8 +1104,7 @@
             ...(camp.categories || []),
             ...(camp.features || []),
             camp.note || '',
-            camp.caution || '',
-            meta.memo || ''
+            camp.caution || ''
           ].join(' ').toLowerCase();
           if (!searchable.includes(q)) {
             return false;
@@ -1710,37 +1116,7 @@
     }
 
     /**
-     * 統計各狀態與標籤的營區數量
-     */
-    function getStatusCounts() {
-      const counts = {
-        all: CAMPGROUNDS.length,
-        unmarked: 0,
-        available: 0,
-        checked: 0,
-        full: 0,
-        hasMemo: 0,
-        visited: 0,
-        notInterested: 0
-      };
-
-      CAMPGROUNDS.forEach(camp => {
-        const meta = getCampMeta(camp.id);
-        if (!meta.status) counts.unmarked += 1;
-        else if (meta.status === 'available') counts.available += 1;
-        else if (meta.status === 'checked') counts.checked += 1;
-        else if (meta.status === 'full') counts.full += 1;
-
-        if (meta.memo.trim()) counts.hasMemo += 1;
-        if (meta.visited) counts.visited += 1;
-        if (meta.notInterested) counts.notInterested += 1;
-      });
-
-      return counts;
-    }
-
-    /**
-     * 渲染分類、地區與狀態篩選按鈕
+     * 渲染分類與地區篩選按鈕
      */
     function renderFilters() {
       const totalWarnings = WARNINGS.accidents.length + WARNINGS.avoid.length + WARNINGS.closed.length;
@@ -1790,50 +1166,6 @@
           </button>
         `;
       }).join('');
-
-      // 3. 2/27–3/1 查詢進度與個人標籤篩選
-      const counts = getStatusCounts();
-      const markedCount = counts.available + counts.checked + counts.full;
-      els.statusSummary.textContent = `（已確認 ${markedCount}/${counts.all} 家・有空位 ${counts.available}・備註 ${counts.hasMemo}）`;
-
-      els.statusFilters.innerHTML = STATUS_FILTERS.map(sf => {
-        const isActive = state.tripStatusFilter === sf.id;
-        const countVal = sf.id === '全部' ? counts.all : counts[sf.id];
-        return `
-          <button
-            type="button"
-            data-filter-status="${escapeHTML(sf.id)}"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer inline-flex items-center gap-1.5 ${
-              isActive
-                ? 'bg-stone-800 text-white border-stone-800 shadow-xs'
-                : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-100'
-            }"
-          >
-            <span>${escapeHTML(sf.label)}</span>
-            <span class="px-1.5 py-0.2 rounded-full text-[10px] ${isActive ? 'bg-white/20 text-white' : 'bg-stone-100 text-stone-500'}">${countVal}</span>
-          </button>
-        `;
-      }).join('');
-
-      // 隱藏已額滿 / 隱藏沒興趣按鈕樣式
-      els.hideFullBtn.className = state.hideFull
-        ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-rose-600 bg-rose-600 text-white shadow-xs transition cursor-pointer'
-        : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 transition cursor-pointer';
-
-      els.hideNotInterestedBtn.className = state.hideNotInterested
-        ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-stone-700 bg-stone-700 text-white shadow-xs transition cursor-pointer'
-        : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 transition cursor-pointer';
-
-      // 清除空位標記按鈕顯示控制
-      if (markedCount > 0) {
-        els.clearStatusBtn.classList.remove('hidden');
-        els.clearStatusBtn.innerHTML = state.confirmClearStatus
-          ? '<span>⚠️</span><span>再點一次確認清除空位標記</span>'
-          : '<span>🗑️</span><span>清除空位標記</span>';
-      } else {
-        els.clearStatusBtn.classList.add('hidden');
-        state.confirmClearStatus = false;
-      }
     }
 
     /**
@@ -1846,10 +1178,7 @@
       const hasActiveFilters = Boolean(
         state.search.trim() ||
         state.category !== '全部' ||
-        state.region !== '全部' ||
-        state.tripStatusFilter !== '全部' ||
-        state.hideFull ||
-        state.hideNotInterested
+        state.region !== '全部'
       );
       els.resetFiltersBtn.classList.toggle('hidden', !hasActiveFilters);
       els.copyFavsBtn.classList.toggle('hidden', state.favorites.size === 0);
@@ -1863,35 +1192,9 @@
       els.emptyState.classList.add('hidden');
       els.campsGrid.innerHTML = list.map(camp => {
         const isFav = state.favorites.has(camp.id);
-        const meta = getCampMeta(camp.id);
-        const isAvailable = meta.status === 'available';
-        const isFull = meta.status === 'full';
-        const isDimmed = isFull || meta.notInterested;
-
-        let cardBorderClass = 'border-stone-200/90 bg-white';
-        if (isAvailable && !meta.notInterested) {
-          cardBorderClass = 'border-emerald-400 ring-2 ring-emerald-100 bg-white';
-        } else if (isDimmed) {
-          cardBorderClass = 'border-stone-200 bg-stone-50/90 opacity-75';
-        }
-
-        const statusBadges = [];
-        if (isAvailable) {
-          statusBadges.push('<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">✅ 2/27–3/1 有空位</span>');
-        } else if (meta.status === 'checked') {
-          statusBadges.push('<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">👀 2/27–3/1 已找過</span>');
-        } else if (isFull) {
-          statusBadges.push('<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700">❌ 2/27–3/1 已額滿</span>');
-        }
-        if (meta.visited) {
-          statusBadges.push('<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-100 text-indigo-800">🏕️ 有去過</span>');
-        }
-        if (meta.notInterested) {
-          statusBadges.push('<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-stone-200 text-stone-700">🙅 沒興趣</span>');
-        }
 
         return `
-          <article class="rounded-3xl border shadow-xs hover:shadow-md transition-all flex flex-col justify-between p-5 gap-4 ${cardBorderClass}">
+          <article class="rounded-3xl border border-stone-200/90 bg-white shadow-xs hover:shadow-md transition-all flex flex-col justify-between p-5 gap-4">
             <div class="space-y-3">
               <!-- 卡片頂部：地區標籤與收藏愛心 -->
               <div class="flex items-start justify-between gap-2">
@@ -1900,9 +1203,8 @@
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/70">
                       📍 ${escapeHTML(camp.subRegion)}
                     </span>
-                    ${statusBadges.join('')}
                   </div>
-                  <h3 class="text-lg font-bold text-stone-900 leading-snug ${isDimmed ? 'line-through text-stone-500' : ''}">
+                  <h3 class="text-lg font-bold text-stone-900 leading-snug">
                     ${escapeHTML(camp.name)}
                   </h3>
                 </div>
@@ -1970,87 +1272,6 @@
                   ` : ''}
                 </div>
               ` : ''}
-
-              <!-- 多人即時同步備註框 -->
-              ${meta.memo.trim() ? `
-                <div
-                  data-action="memo"
-                  data-camp-id="${camp.id}"
-                  class="rounded-2xl bg-sky-50 hover:bg-sky-100/80 border border-sky-200 p-3 text-xs text-sky-950 leading-relaxed cursor-pointer transition"
-                  title="點擊編輯備註"
-                >
-                  <div class="flex items-center justify-between gap-2 mb-1">
-                    <span class="font-bold text-sky-800">📝 查詢備註</span>
-                    <span class="text-[11px] text-sky-600 font-medium">編輯 ✎</span>
-                  </div>
-                  <p class="whitespace-pre-wrap break-words">${escapeHTML(meta.memo)}</p>
-                </div>
-              ` : ''}
-            </div>
-
-            <!-- 卡片底部操作區：2/27–3/1 空位標記 + 有去過/沒興趣/備註 -->
-            <div class="pt-3 border-t border-stone-100 space-y-2">
-              <div class="grid grid-cols-3 gap-1.5">
-                ${TRIP_STATUS_OPTIONS.map(opt => {
-                  const isActive = meta.status === opt.id;
-                  return `
-                    <button
-                      type="button"
-                      data-action="status"
-                      data-camp-id="${camp.id}"
-                      data-status="${opt.id}"
-                      class="py-1.5 px-2 rounded-xl border text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1 ${isActive ? opt.activeClass : opt.idleClass}"
-                    >
-                      <span>${opt.icon}</span>
-                      <span>${opt.label}</span>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-
-              <div class="grid grid-cols-3 gap-1.5">
-                <button
-                  type="button"
-                  data-action="flag"
-                  data-flag="visited"
-                  data-camp-id="${camp.id}"
-                  class="py-1.5 px-2 rounded-xl border text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1 ${
-                    meta.visited
-                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-                      : 'bg-stone-50 text-stone-600 border-stone-200 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200'
-                  }"
-                >
-                  <span>🏕️</span>
-                  <span>有去過</span>
-                </button>
-                <button
-                  type="button"
-                  data-action="flag"
-                  data-flag="notInterested"
-                  data-camp-id="${camp.id}"
-                  class="py-1.5 px-2 rounded-xl border text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1 ${
-                    meta.notInterested
-                      ? 'bg-stone-700 text-white border-stone-700 shadow-xs'
-                      : 'bg-stone-50 text-stone-600 border-stone-200 hover:bg-stone-200/70 hover:text-stone-800'
-                  }"
-                >
-                  <span>🙅</span>
-                  <span>沒興趣</span>
-                </button>
-                <button
-                  type="button"
-                  data-action="memo"
-                  data-camp-id="${camp.id}"
-                  class="py-1.5 px-2 rounded-xl border text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1 ${
-                    meta.memo.trim()
-                      ? 'bg-sky-600 text-white border-sky-600 shadow-xs'
-                      : 'bg-stone-50 text-stone-600 border-stone-200 hover:bg-sky-50 hover:text-sky-700 hover:border-sky-200'
-                  }"
-                >
-                  <span>📝</span>
-                  <span>${meta.memo.trim() ? '編輯備註' : '新增備註'}</span>
-                </button>
-              </div>
             </div>
           </article>
         `;
@@ -2109,7 +1330,7 @@
     }
 
     /**
-     * 開啟營區配置與分區導覽互動視窗（如赫利豐岳）
+     * 開啟營區配置與分區導覽互動視窗
      */
     function openMapModal(campId) {
       const camp = CAMPGROUNDS.find(c => c.id === campId);
@@ -2120,38 +1341,6 @@
       els.mapModalSubtitle.textContent = guide.elevation;
 
       els.mapModalBody.innerHTML = `
-        <!-- 相對位置簡易示意圖 -->
-        <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4 space-y-3">
-          <div class="text-xs font-bold text-emerald-900">園區相對位置示意（上坡森林步道 ➔ 下方入口）</div>
-          <div class="grid grid-cols-3 gap-2 text-center text-xs">
-            <div class="rounded-xl bg-white border border-emerald-200 p-2.5">
-              <div class="font-bold text-emerald-800">🌲 森林步道 / 戲沙坑</div>
-              <div class="text-[11px] text-stone-500 mt-0.5">左上方區域</div>
-            </div>
-            <div class="rounded-xl bg-white border border-emerald-200 p-2.5">
-              <div class="font-bold text-emerald-800">群言區(4) / 川山區(7)</div>
-              <div class="text-[11px] text-stone-500 mt-0.5">中央・近生態池/神殿帳(1)</div>
-            </div>
-            <div class="rounded-xl bg-white border border-emerald-200 p-2.5">
-              <div class="font-bold text-emerald-800">VIP區(1) / 澄月池</div>
-              <div class="text-[11px] text-stone-500 mt-0.5">右上方・近戲水池</div>
-            </div>
-            <div class="rounded-xl bg-white border border-emerald-200 p-2.5">
-              <div class="font-bold text-emerald-800">星球A(3) / 舞鶴區(6)</div>
-              <div class="text-[11px] text-stone-500 mt-0.5">左側・近營本部/馬舍</div>
-            </div>
-            <div class="rounded-xl bg-emerald-100/70 border border-emerald-300 p-2.5">
-              <div class="font-bold text-emerald-900">🚪 入口 / 🅿️ 停車區</div>
-              <div class="text-[11px] text-emerald-800 mt-0.5">中央下方主幹道</div>
-            </div>
-            <div class="rounded-xl bg-white border border-emerald-200 p-2.5">
-              <div class="font-bold text-emerald-800">星球B(1) / 拱星(5包) / 賀蘭(7)</div>
-              <div class="text-[11px] text-stone-500 mt-0.5">右側坡地與衛浴</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 園區設施 -->
         <div class="space-y-2">
           <div class="text-xs font-bold text-stone-500 uppercase tracking-wider">園區主要設施</div>
           <div class="flex flex-wrap gap-1.5">
@@ -2160,8 +1349,6 @@
             `).join('')}
           </div>
         </div>
-
-        <!-- 9 個營位分區詳情 -->
         <div class="space-y-2">
           <div class="text-xs font-bold text-stone-500 uppercase tracking-wider">各分區帳數與位置說明（共 ${guide.zones.length} 區）</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -2176,20 +1363,6 @@
             `).join('')}
           </div>
         </div>
-
-        ${camp.url ? `
-          <div class="pt-2 flex justify-end">
-            <a
-              href="${escapeHTML(camp.url)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition"
-            >
-              <span>🔗</span>
-              <span>前往 ${escapeHTML(camp.urlLabel || '官網')} 查看最新空位</span>
-            </a>
-          </div>
-        ` : ''}
       `;
 
       els.mapModal.classList.remove('hidden');
@@ -2205,7 +1378,7 @@
     }
 
     /**
-     * 一鍵複製我的收藏清單（附帶 2/27–3/1 狀態、備註與網址）
+     * 一鍵複製我的收藏清單
      */
     function copyFavoritesToClipboard() {
       if (state.favorites.size === 0) {
@@ -2213,23 +1386,9 @@
         return;
       }
 
-      const statusTextMap = {
-        available: '✅有空位',
-        checked: '👀已找過',
-        full: '❌已額滿'
-      };
-
-      const lines = ['⛺ 我的台灣露營區收藏清單（2/27–3/1）', ''];
+      const lines = ['⛺ 我的台灣露營區收藏清單', ''];
       CAMPGROUNDS.filter(c => state.favorites.has(c.id)).forEach((camp, idx) => {
-        const meta = getCampMeta(camp.id);
-        const tags = [];
-        if (meta.status && statusTextMap[meta.status]) tags.push(statusTextMap[meta.status]);
-        if (meta.visited) tags.push('🏕️有去過');
-        if (meta.notInterested) tags.push('🙅沒興趣');
-        const tagStr = tags.length > 0 ? ` [${tags.join(' / ')}]` : '';
-
-        lines.push(`${idx + 1}. ${camp.name}（${camp.subRegion}）${tagStr}`);
-        if (meta.memo.trim()) lines.push(`   📝 備註：${meta.memo.trim()}`);
+        lines.push(`${idx + 1}. ${camp.name}（${camp.subRegion}）`);
         if (camp.url) lines.push(`   🔗 ${camp.url}`);
       });
 
@@ -2259,9 +1418,6 @@
       state.search = '';
       state.category = '全部';
       state.region = '全部';
-      state.tripStatusFilter = '全部';
-      state.hideFull = false;
-      state.hideNotInterested = false;
       els.searchInput.value = '';
       updateUI();
     }
@@ -2276,13 +1432,11 @@
       els.statWarnCount.textContent = totalWarnings;
 
       els.clearSearchBtn.classList.toggle('hidden', !state.search.trim());
-      updateSyncBadge();
       renderFilters();
       checkSearchWarnings();
 
       const isWarningMode = state.category === '避雷警示';
       els.regionFilterWrapper.classList.toggle('hidden', isWarningMode);
-      els.statusFilterWrapper.classList.toggle('hidden', isWarningMode);
       els.listToolbar.classList.toggle('hidden', isWarningMode);
       els.campsSection.classList.toggle('hidden', isWarningMode);
       els.warningsSection.classList.toggle('hidden', !isWarningMode);
@@ -2320,7 +1474,7 @@
       updateUI();
     });
 
-    // 分類、地區與狀態篩選點擊（事件委派）
+    // 分類與地區篩選點擊（事件委派）
     els.categoryFilters.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-filter-category]');
       if (!btn) return;
@@ -2333,44 +1487,13 @@
       state.region = btn.dataset.filterRegion;
       updateUI();
     });
-    els.statusFilters.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-filter-status]');
-      if (!btn) return;
-      state.tripStatusFilter = btn.dataset.filterStatus;
-      updateUI();
-    });
-
-    // 隱藏已額滿 / 隱藏沒興趣 / 兩段式清除空位標記
-    els.hideFullBtn.addEventListener('click', () => {
-      state.hideFull = !state.hideFull;
-      updateUI();
-    });
-    els.hideNotInterestedBtn.addEventListener('click', () => {
-      state.hideNotInterested = !state.hideNotInterested;
-      updateUI();
-    });
-    els.clearStatusBtn.addEventListener('click', () => {
-      if (!state.confirmClearStatus) {
-        state.confirmClearStatus = true;
-        renderFilters();
-        clearTimeout(clearStatusTimer);
-        clearStatusTimer = setTimeout(() => {
-          state.confirmClearStatus = false;
-          renderFilters();
-        }, 4000);
-        return;
-      }
-      state.confirmClearStatus = false;
-      clearTimeout(clearStatusTimer);
-      clearAllTripStatuses();
-    });
 
     // 工具列操作
     els.copyFavsBtn.addEventListener('click', copyFavoritesToClipboard);
     els.resetFiltersBtn.addEventListener('click', resetFilters);
     els.emptyResetBtn.addEventListener('click', resetFilters);
 
-    // 營區卡片按鈕點擊（收藏、空位狀態、有去過/沒興趣、備註、地圖導覽）
+    // 營區卡片按鈕點擊（收藏、地圖導覽）
     els.campsGrid.addEventListener('click', (e) => {
       const target = e.target.closest('[data-action]');
       if (!target) return;
@@ -2380,32 +1503,9 @@
 
       if (action === 'fav') {
         toggleFavorite(campId);
-      } else if (action === 'status') {
-        toggleCampTripStatus(campId, target.dataset.status);
-      } else if (action === 'flag') {
-        toggleCampFlag(campId, target.dataset.flag);
-      } else if (action === 'memo') {
-        openMemoModal(campId);
       } else if (action === 'map') {
         openMapModal(campId);
       }
-    });
-
-    // 備註視窗操作
-    els.memoQuickTags.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-quick-text]');
-      if (!btn) return;
-      const text = btn.dataset.quickText;
-      const current = els.memoTextarea.value;
-      els.memoTextarea.value = current ? `${current}${current.endsWith(' ') || current.endsWith('，') ? '' : ' '}${text}` : text;
-      els.memoTextarea.focus();
-    });
-    els.saveMemoBtn.addEventListener('click', () => saveMemoFromModal(false));
-    els.deleteMemoBtn.addEventListener('click', () => saveMemoFromModal(true));
-    els.cancelMemoBtn.addEventListener('click', closeMemoModal);
-    els.closeMemoModalBtn.addEventListener('click', closeMemoModal);
-    els.memoModal.addEventListener('click', (e) => {
-      if (e.target === els.memoModal) closeMemoModal();
     });
 
     // 營區導覽視窗關閉事件
@@ -2418,17 +1518,14 @@
 
     // ESC 鍵關閉彈窗
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (!els.mapModal.classList.contains('hidden')) closeMapModal();
-        if (!els.memoModal.classList.contains('hidden')) closeMemoModal();
+      if (e.key === 'Escape' && !els.mapModal.classList.contains('hidden')) {
+        closeMapModal();
       }
     });
 
     // 啟動初始化
-    loadLocalFallback();
     renderWarnings();
     updateUI();
-    initCloudSync();
   </script>
 </body>
 </html>
