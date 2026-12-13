@@ -880,10 +880,13 @@
       ],
       avoid: [
         {
-          name: '赫利豐岳',
+          name: '葡萄籽露營區（原：赫利豐岳）',
           region: '苗栗・南庄',
           reason: '營主超收引發爭執、擅自塞夜衝客人進包區、浴廁不夠乾淨',
+          url: 'https://putaozi.com.tw/',
+          urlLabel: '新官網（葡萄籽露營區）',
           details: [
+            '更名公告提醒：原「赫利豐岳露營區」已正式更名為「葡萄籽露營區」並啟用新訂位網站，訂位前請留意為同一營區。',
             '超收與包區爭議：露友反映營主超收與大家吵起來；已包區卻在未經詢問下，被營主擅自安排「硬要夜衝」的懶人帳客人進來搭帳。',
             '浴廁與收費觀感差：浴廁不算乾淨（但滿勤著收垃圾）；懶人帳 12 點離營詢問能否晚點離開，竟被要求另收「遊園費 100 元」。',
             '馬舍旁動線不便：訂在馬舍旁的區域，早上清理馬舍 40 分鐘會放馬出來散步，所有食物都必須收好，因為馬會跑來吃跟聞。',
@@ -1309,6 +1312,19 @@
           <ul class="space-y-1.5 text-xs sm:text-sm text-stone-700 list-disc pl-4 leading-relaxed">
             ${item.details.map(d => `<li>${escapeHTML(d)}</li>`).join('')}
           </ul>
+          ${item.url ? `
+            <div class="pt-1">
+              <a
+                href="${escapeHTML(item.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100/70 text-amber-900 border border-amber-300/80 text-xs font-semibold transition"
+              >
+                <span>🔗</span>
+                <span>${escapeHTML(item.urlLabel || '相關網站')}</span>
+              </a>
+            </div>
+          ` : ''}
         </div>
       `).join('');
 
